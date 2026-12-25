@@ -1,0 +1,66 @@
+.mast a[aria-current]{color:var(--gold);border-bottom:1px solid}
+.bio{font-size:clamp(20px,1.94vw,39px);line-height:1.37}
+.bio h2{font-size:clamp(42px,6.1vw,130px);margin-bottom:.42em}
+.bio p+p,.bio blockquote{margin:1em 0 0}
+.bio blockquote{font-size:1.48em;line-height:1.16;margin: .8em 0}
+.bio small{display:flex;align-items:center;gap:1em;text-transform:uppercase;letter-spacing:.16em;font:400 clamp(11px,1vw,20px)/1.5 var(--sans);margin-bottom:2.1em;color:var(--accent,var(--gold))}
+.bio small:before,.bioCover small:after,.nova small:after{content:'';height:1px;width:3.5em;background:currentColor}
+.bio em,.bio blockquote{color:var(--accent,var(--gold));font-style:italic}
+.bioCover{height:100svh;min-height:540px;position:relative;overflow:hidden;text-align:center;display:grid;align-items:end;padding:0 5% max(105px,14svh)}
+.bioCover img,.bioCover:after{position:absolute;inset:0;height:100%;object-fit:cover;object-position:44% 40%}
+.bioCover:after{content:'';background:linear-gradient(#030304dd,transparent 26%,transparent 39%,#040405bd 75%,#040405)}
+.bioCover div,.bioCover a{position:relative;z-index:1}
+.bioCover h1{font-size:min(10vw,17svh);margin-bottom:.16em}
+.bioCover small,.nova small{justify-content:center;margin-bottom:1em}
+.bioCover a{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);padding:8px}
+.bioPaper{background:var(--cream);color:var(--ink);--accent:#935c2c;border-radius:3.2vw 3.2vw 0 0;position:relative}
+.bio article,.nova{width:min(83.34%,1780px);margin:auto;padding:6.7vw 0;display:grid;grid-template-columns:42% 54%;gap:4%}
+.bio article+article,.bio .show,.columns{border-top:1px solid #b28a5888}
+.bio article p:last-child,.bio blockquote:last-child{margin-bottom:0}
+.bio .bioScene{width:min(100%,2140px);grid-template-columns:45% 55%;gap:0;align-items:center;padding:0}
+.bioScene img{grid-area:1/2;margin-left:-18%;width:118%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 35%),linear-gradient(#000 64%,transparent);mask-composite:intersect}
+.bioScene div{grid-area:1/1;padding:6vw 0 6vw 18%;position:relative}
+.gallery{width:min(71%,1530px);margin:auto;display:grid;gap:1.4vw;padding:2vw 0 7vw}
+.gallery img{height:100%;object-fit:cover}
+.trio{grid-template-columns:23fr 51fr 23fr}
+.four{grid-template-columns:30fr 37fr 30fr}
+.four img:first-child,.four img:last-child{grid-column:span 2}
+.duo{grid-template-columns:69fr 30fr;padding-bottom:3vw}
+.bio .pair{align-items:center;grid-template-columns:44% 49%;gap:7%}
+.bio .solo{padding-bottom:2vw}
+.bioPaper>p{width:min(62%,1200px);text-align:center;margin:auto;padding-bottom:7vw}
+.bio .nova{display:block;text-align:center;padding-top:9vw}
+.nova h2{margin:0 auto -3%;width:82%}
+.nova .motto,.nova em{font-size:1.9em;line-height:1.16}
+.columns{margin:6vw 0 4vw;padding-top:4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;text-align:left;font-size:.9em}
+.columns h3{font-size:1.6em;margin-bottom:.6em}
+@media(max-width:850px){
+.bio{font-size:clamp(20px,5.2vw,28px)}
+.bio h2{font-size:clamp(39px,13vw,76px)}
+.bio small{margin-bottom:22px}
+.bioCover h1{font-size:15vw}
+.bioCover p{max-width:19em;margin:auto}
+.bioCover img{object-position:44% center}
+.bioPaper{border-radius:32px 32px 0 0}
+.bio article,.bio .pair,.bio .bioScene,.columns{display:block;width:88%;padding:12vw 0}
+.bio .bioScene{width:100%;padding:0 0 12vw}
+.bioScene img{margin:0;width:100%;height:81vw;object-position:50% 25%;mask-image:linear-gradient(#000 65%,transparent)}
+.bioScene div{padding:0 6%;margin-top:-5vw}
+.bio .reverse{display:flex;flex-direction:column-reverse;gap:7vw;padding-top:9vw}
+.reverse img{height:auto}
+.gallery{width:82%;gap:3vw;padding:0 0 13vw}
+.trio,.four{grid-template-columns:1fr 1fr}
+.trio img:nth-child(2){grid-area:1/1/2/3}
+.duo{display:flex;flex-direction:column;align-items:center;gap:6vw;padding:9vw 0}
+.duo img:last-child{width:60%}
+.bioPaper>p{width:88%;text-align:left;padding-bottom:17vw}
+.pair img{margin-bottom:8vw}
+.bio blockquote{font-size:1.31em}
+.bio .nova{width:88%;padding:18vw 0}
+.nova h2{width:112%;margin-left:-6%}
+.nova .motto,.nova em{font-size:1.48em}
+.columns{font-size:1em;width:100%;margin:13vw 0 0}
+.columns div+div{margin-top:10vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.gallery img,.bio article>*,.columns>*{min-width:0}.gallery img{align-self:stretch}.bio .bioScene img{min-width:0}.bio h2{overflow-wrap:anywhere}@media(max-width:850px){.bio .duo img{height:auto}}

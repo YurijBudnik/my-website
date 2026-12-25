@@ -1,161 +1,232 @@
-<!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<!doctype html>
+<html lang="uk">
 <head>
- <meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e0a07" media="(prefers-color-scheme: dark)">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Yurij Budnik</title>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&amp;display=swap" rel="stylesheet">
- <link rel="stylesheet" href="style.css?v=8">
- <script src="site.js?v=5" defer></script>
- <link rel="stylesheet" href="home-album.css?v=glow4">
- <link rel="stylesheet" href="home-redesign.css?v=20261027c">
- <script src="home-album.js?v=c3ba5c4796" defer></script>
- <script src="home-redesign.js?v=20261026b" defer></script>
-<link rel="stylesheet" href="base.css?v=1"><link rel="stylesheet" href="dark-theme.css?v=3">
-<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/news-preview.html"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040405">
+  <meta name="description" content="Баяніст і аранжувальник Юрій Буднік. BayaNova — сольний концерт, музика, авторські ноти й відео виступів.">
+  <title>Юрій Буднік · BayaNova</title>
+  <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/CormorantGaramond_400Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
+  <link rel="preload" href="hero.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="homepage.css">
+  <script src="homepage.js" defer></script>
 </head>
-<body class="page-index">
-<header class="site-header">
- <div id="header-bar" class="responsive-header-bar">
-  <div class="header-main">
-   <a href="index.html" id="logo-link" class="logo-container">
-    <span id="logo-text" class="responsive-logo-text" data-en="Yurij Budnik" data-ua="Юрій Буднік">Юрій Буднік</span>
-    <span class="responsive-sub-text"><span class="main-letter" data-en="A" data-ua="А">А</span><span class="responsive-sub-text-lowercase" data-en="ccordionist" data-ua="кордеоніст">кордеоніст</span></span>
-   </a>
-   <nav id="desktop-nav" aria-label="Основне меню"><a href="biography.html" class="nav-link" data-en="Biography" data-ua="Біографія"><span class="nav-label">Біографія</span><span class="nav-size" aria-hidden="true">Biography</span><span class="nav-size" aria-hidden="true">Біографія</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="concerts.html" class="nav-link" data-en="Concerts" data-ua="Концерти"><span class="nav-label">Концерти</span><span class="nav-size" aria-hidden="true">Concerts</span><span class="nav-size" aria-hidden="true">Концерти</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="media.html" class="nav-link" data-en="Media" data-ua="Медіа"><span class="nav-label">Медіа</span><span class="nav-size" aria-hidden="true">Media</span><span class="nav-size" aria-hidden="true">Медіа</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="news.html" class="nav-link" data-en="News" data-ua="Новини"><span class="nav-label">Новини</span><span class="nav-size" aria-hidden="true">News</span><span class="nav-size" aria-hidden="true">Новини</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="contact.html" class="nav-link" data-en="Contact" data-ua="Контакти"><span class="nav-label">Контакти</span><span class="nav-size" aria-hidden="true">Contact</span><span class="nav-size" aria-hidden="true">Контакти</span><span class="nav-underline" aria-hidden="true"></span></a><div class="language-switch"><button type="button" id="desk-btn-ua" onclick="setLang(event,'ua')" aria-pressed="true">UA</button><span aria-hidden="true">|</span><button type="button" id="desk-btn-en" onclick="setLang(event,'en')" aria-pressed="false">EN</button></div></nav>
-  </div>
-  <button type="button" id="mobile-menu-btn" aria-label="Меню" aria-controls="mobile-menu" aria-expanded="false">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path id="line-top" d="M4 6h16"/><path id="line-mid" d="M4 12h16"/><path id="line-bot" d="M4 18h16"/></svg>
-  </button>
- </div>
- <div id="mobile-menu" class="mobile-menu-grid" aria-hidden="true" inert>
-  <div class="mobile-menu-clip">
-   <div class="mobile-menu-inner"><nav aria-label="Мобільне меню"><a href="biography.html" class="nav-link" data-en="Biography" data-ua="Біографія"><span class="nav-label">Біографія</span><span class="nav-size" aria-hidden="true">Biography</span><span class="nav-size" aria-hidden="true">Біографія</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="concerts.html" class="nav-link" data-en="Concerts" data-ua="Концерти"><span class="nav-label">Концерти</span><span class="nav-size" aria-hidden="true">Concerts</span><span class="nav-size" aria-hidden="true">Концерти</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="media.html" class="nav-link" data-en="Media" data-ua="Медіа"><span class="nav-label">Медіа</span><span class="nav-size" aria-hidden="true">Media</span><span class="nav-size" aria-hidden="true">Медіа</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="news.html" class="nav-link" data-en="News" data-ua="Новини"><span class="nav-label">Новини</span><span class="nav-size" aria-hidden="true">News</span><span class="nav-size" aria-hidden="true">Новини</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="contact.html" class="nav-link" data-en="Contact" data-ua="Контакти"><span class="nav-label">Контакти</span><span class="nav-size" aria-hidden="true">Contact</span><span class="nav-size" aria-hidden="true">Контакти</span><span class="nav-underline" aria-hidden="true"></span></a></nav><div class="language-switch"><button type="button" id="btn-ua" onclick="setLang(event,'ua')" aria-pressed="true">UA</button><span aria-hidden="true">|</span><button type="button" id="btn-en" onclick="setLang(event,'en')" aria-pressed="false">EN</button></div></div>
-  </div>
- </div>
-</header>
-<main id="mainContent" class="bn-home">
-  <!-- The original header, full-screen hero and album animation remain unchanged. -->
-  <section id="hero" class="relative w-full bg-cover bg-center bg-no-repeat" style="height: calc(100dvh - var(--header-height)); min-height: 500px; background-image: url('hero.jpg');">
-    <a class="hero-album" href="music.html" aria-label="Музика — BayaNova">
-      <video src="assets/album-cover.mp4" poster="assets/album-cover.jpg" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-    </a>
-  </section>
-  <div class="sticky bottom-4 z-20 -mt-16 sm:-mt-20 flex justify-center pointer-events-none">
-    <a href="#philosophy" class="pointer-events-auto flex flex-col items-center text-white opacity-80 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Scroll down">
-      <svg class="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 animate-bounce stroke-current drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-      </svg>
-    </a>
-  </div>
-  <section id="philosophy" class="bn-section bn-philosophy" aria-labelledby="bn-philosophy-title">
-    <div class="bn-wrap bn-split">
-      <div class="bn-section-copy">
-        <div class="bn-eyebrow"><span data-en="Philosophy" data-ua="Філософія">Філософія</span></div>
-        <h2 id="bn-philosophy-title" class="bn-headline"><span data-en="A familiar instrument." data-ua="Знайомий інструмент.">Знайомий інструмент.</span><br><em data-en="A new sound." data-ua="Інше звучання.">Інше звучання.</em></h2>
-        <p class="bn-paragraph" data-en="BayaNova is my vision of the bayan: classical depth, a modern pulse, pop lyricism and a new sound for the instrument." data-ua="BayaNova — це мій погляд на баян: класична глибина, сучасний пульс, естрадна лірика і нове звучання інструмента.">BayaNova — це мій погляд на баян: класична глибина, сучасний пульс, естрадна лірика і нове звучання інструмента.</p>
-      </div>
-      <figure class="bn-philosophy-image"><img src="assets/home/philosophy-bayanova.png" alt="Золотий напис BayaNova на чорних міхах баяна" loading="lazy" /></figure>
-    </div>
-  </section>
-
-  <section id="music-preview" class="bn-section bn-music" aria-labelledby="bn-music-title">
-    <div class="bn-wrap">
-      <div class="bn-music-intro">
-        <div class="bn-music-heading">
-          <div class="bn-eyebrow"><span data-en="Music" data-ua="Музика">Музика</span></div>
-          <h2 id="bn-music-title" class="bn-section-title" data-en="Different styles. One bayan." data-ua="Різні стилі. Один баян.">Різні стилі. Один баян.</h2>
-          <p class="bn-paragraph" data-en="Three recordings — three sides of my sound." data-ua="Три композиції — три різні грані мого звучання.">Три композиції — три різні грані мого звучання.</p>
+<body id="top">
+  <a class="skip" href="#music-preview" data-en="Skip to recordings">До записів</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <a class="brand" href="#philosophy"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a>
+      <nav aria-label="Основне меню" data-label="Main navigation">
+          <a href="biography.html" data-en="Biography">Біографія</a>
+          <a href="concerts.html" data-en="Concerts">Концерти</a>
+          <a href="media.html" data-en="Media">Медіа</a>
+          <a href="news.html" data-en="News">Новини</a>
+          <a href="contact.html" data-en="Contact">Контакти</a>
+      </nav>
+      <div class="tools">
+        <div class="languages" role="group" aria-label="Мова" data-label="Language">
+          <button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
-        <a href="music.html" class="bn-small-link"><span data-en="Listen more" data-ua="Слухати більше">Слухати більше</span><span aria-hidden="true">→</span></a>
-      </div>
-      <div class="bn-playlist" aria-label="Музичні фрагменти">
-        <article class="bn-track" data-track="0">
-          <span class="bn-track-num">01</span>
-          <button type="button" class="bn-track-art-button" aria-label="Відтворити трек"><img class="bn-track-art" loading="eager" src="assets/editions/amar-pelos-dois/cover.jpg" alt="" /></button>
-          <div class="bn-track-info"><div class="bn-track-tag">CLASSIC</div><h3>Prelude No. 4</h3><p class="bn-composer">Frédéric Chopin</p></div>
-          <p class="bn-track-description" data-en="Quiet depth and delicate classical phrasing." data-ua="Глибоке, ліричне звучання класики.">Глибоке, ліричне звучання класики.</p>
-          <div class="bn-track-controls"><button type="button" class="bn-play" aria-label="Відтворити Prelude No. 4" aria-pressed="false" data-title="Prelude No. 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z" /></svg></button><span class="bn-track-time">2:58</span></div>
-          <audio preload="none" src="assets/audio/chopin-prelude-4.mp3"></audio>
-        </article>
-        <article class="bn-track" data-track="1">
-          <span class="bn-track-num">02</span>
-          <button type="button" class="bn-track-art-button" aria-label="Відтворити трек"><img class="bn-track-art" loading="eager" src="assets/editions/birds/cover.jpg" alt="" /></button>
-          <div class="bn-track-info"><div class="bn-track-tag">POP</div><h3>Birds of a Feather</h3><p class="bn-composer">Billie Eilish</p></div>
-          <p class="bn-track-description" data-en="Contemporary pop, supple rhythm and a different groove." data-ua="Сучасний поп, рух і несподіваний грув.">Сучасний поп, рух і несподіваний грув.</p>
-          <div class="bn-track-controls"><button type="button" class="bn-play" aria-label="Відтворити Birds of a Feather" aria-pressed="false" data-title="Birds of a Feather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z" /></svg></button><span class="bn-track-time">0:47</span></div>
-          <audio preload="none" src="assets/audio/track-06.mp3"></audio>
-        </article>
-        <article class="bn-track" data-track="2">
-          <span class="bn-track-num">03</span>
-          <button type="button" class="bn-track-art-button" aria-label="Відтворити трек"><img class="bn-track-art" loading="eager" src="assets/editions/lujon/cover.jpg" alt="" /></button>
-          <div class="bn-track-info"><div class="bn-track-tag">EVERGREEN</div><h3>The World We Know</h3><p class="bn-composer">Frank Sinatra · 1960s</p></div>
-          <p class="bn-track-description" data-en="A romantic evergreen with warm, lyrical colour." data-ua="Романтичний шлягер із теплим, співучим звучанням.">Романтичний шлягер із теплим, співучим звучанням.</p>
-          <div class="bn-track-controls"><button type="button" class="bn-play" aria-label="Відтворити The World We Know" aria-pressed="false" data-title="The World We Know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z" /></svg></button><span class="bn-track-time">3:14</span></div>
-          <audio preload="none" src="assets/audio/the-world-we-know.mp3"></audio>
-        </article>
+        <button type="button" class="menu-button" aria-label="Відкрити меню" data-label="Open menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
-  </section>
+  </header>
+  <dialog id="mobile-nav" class="menu" aria-label="Меню" data-label="Menu">
+    <div class="menu-bar"><a class="brand" href="#philosophy"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a><button type="button" class="close" aria-label="Закрити меню" data-label="Close menu"></button></div>
+    <nav>
+          <a href="biography.html" data-en="Biography">Біографія</a>
+          <a href="concerts.html" data-en="Concerts">Концерти</a>
+          <a href="media.html" data-en="Media">Медіа</a>
+          <a href="news.html" data-en="News">Новини</a>
+          <a href="contact.html" data-en="Contact">Контакти</a>
+          <a href="#music-preview" data-en="Recordings">Музика</a>
+          <a href="#scores-preview" data-en="Sheet music">Ноти</a>
+    </nav>
+  </dialog>
+  <main>
+    <section id="hero" class="hero" aria-labelledby="artist">
+      <div class="frame hero-art"><div class="hero-photo"><img src="hero.jpg" width="5472" height="3648" fetchpriority="high" alt="Юрій Буднік з баяном" data-alt="Yurij Budnik with his bayan"></div></div>
+      <h1 class="frame artist" id="artist"><span class="given" data-en="Yurij">Юрій</span> <span class="family" data-en="Budnik">Буднік</span></h1>
+      <div class="opening">
+        <p class="eyebrow" data-en="Bayan player  ·  Arranger">Баяніст  ·  Аранжувальник</p>
+        <a class="pill" href="#music-preview"><svg viewBox="0 0 16 16" aria-hidden="true" class="triangle"><path fill="currentColor" d="M3 1.5v13L14 8Z"/></svg><span data-en="Listen to BayaNova">Слухати BayaNova</span></a>
+      </div>
+      <a href="#philosophy" class="down" aria-label="Про BayaNova" data-label="About BayaNova"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 1l10 7 10-7" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
+    </section>
 
-  <section id="video-preview" class="bn-section bn-video" aria-labelledby="bn-video-title">
-    <div class="bn-wrap bn-split bn-video-layout">
-      <div class="bn-embed"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/lIz_NiETifc?controls=1&amp;playsinline=1&amp;rel=0&amp;start=10" title="Відео виступу Юрія Будніка" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-      <div class="bn-section-copy">
-        <div class="bn-eyebrow"><span data-en="Video" data-ua="Відео">Відео</span></div>
-        <h2 id="bn-video-title" class="bn-section-title" data-en="On stage and in motion" data-ua="На сцені та в русі">На сцені та в русі</h2>
-        <p class="bn-paragraph" data-en="Live performance, rhythm and all the energy of the bayan on stage." data-ua="Живе виконання, ритм і вся енергія баяна на сцені.">Живе виконання, ритм і вся енергія баяна на сцені.</p>
-        <a class="bn-outline" href="videos.html"><span data-en="All videos" data-ua="Усі відео">Усі відео</span><span aria-hidden="true">→</span></a>
+    <section class="project" id="philosophy" aria-label="BayaNova">
+      <div class="frame prologue">
+        <h2 class="bellows"><img src="assets/home/philosophy-bayanova.png" width="1846" height="852" decoding="async" alt="BayaNova"></h2>
+        <p data-en="BayaNova is the name of my solo concert and the musical direction I’m exploring on the bayan. I play contemporary songs and instrumental pieces in my own arrangements.">Так я називаю свій сольний концерт і новий напрям у баянній музиці. Я граю сучасні пісні й інструментальні твори у власних аранжуваннях.</p>
       </div>
-    </div>
-  </section>
+      <div class="frame story">
+        <div class="detail"><div><img src="images/media/15.jpg" width="5472" height="3648" decoding="async" alt=""></div></div>
+        <div class="story-copy">
+          <h3><span data-en="One set of bellows.">У баяна один міх.</span> <span data-en="Yet every voice breathes">А в кожного голосу —</span> <em data-en="in its own way.">своє дихання.</em></h3>
+          <p data-en="When I accompany a singer, I listen for the breath between phrases. For that brief moment, it’s as if they’ve left their song in my hands.">Коли я акомпаную співакові, то чекаю на його вдих. На цю коротку мить він ніби залишає мені свою пісню.</p>
+          <p data-en="Even when I play alone, I hear an ensemble. My left hand is already on the next beat while my right is still singing the last syllable.">Навіть коли граю сам, я чую ансамбль. Ліва рука вже на наступній долі, а права ще доспівує останній склад.</p>
+        </div>
+      </div>
+    </section>
 
-  <section id="scores-preview" class="bn-section bn-scores" aria-labelledby="bn-scores-title">
-    <div class="bn-wrap bn-split bn-scores-layout">
-      <div class="bn-section-copy">
-        <div class="bn-eyebrow"><span data-en="Sheet music" data-ua="Ноти">Ноти</span></div>
-        <h2 id="bn-scores-title" class="bn-section-title" data-en="Arrangements for bayan" data-ua="Авторські обробки для баяна">Авторські обробки для баяна</h2>
-        <p class="bn-paragraph" data-en="Original arrangements of popular melodies, prepared for musicians who want to explore the accordion's contemporary sound." data-ua="Мої аранжування популярної музики для тих, хто хоче відкрити сучасне звучання баяна.">Мої аранжування популярної музики для тих, хто хоче відкрити сучасне звучання баяна.</p>
-        <a class="bn-outline" href="scores.html"><span data-en="Browse scores" data-ua="Переглянути ноти">Переглянути ноти</span><span aria-hidden="true">→</span></a>
-      </div>
-      <a class="bn-score-image" href="scores.html" aria-label="Переглянути ноти"><img src="assets/home/sheet-music-feature.png" alt="Три обкладинки нот Yurij Budnik: Lujon, Le Jouet, Amar Pelos Dois" loading="lazy" /></a>
+    <div class="listening">
+      <section id="music-preview" class="music" aria-labelledby="recordings">
+        <div class="frame music-content">
+          <h2 id="recordings" data-en="Selected recordings">Вибрані записи</h2>
+          <a href="music.html" class="record-sleeve" aria-label="Усі записи Юрія Будніка" data-label="All recordings by Yurij Budnik">
+            <span class="vinyl"><img src="assets/home/record.png" width="582" height="582" alt="" loading="lazy"></span>
+            <img class="cover" src="assets/top-tracks.jpg" width="1254" height="1254" alt="" loading="lazy">
+          </a>
+          <ul class="playlist">
+            <li class="track selected" data-audio="assets/audio/track-06.mp3">
+              <button class="track-play" type="button" aria-label="Слухати Birds of a Feather">
+                <span class="transport"><svg viewBox="0 0 16 16" aria-hidden="true" class="triangle"><path fill="currentColor" d="M3 1.5v13L14 8Z"/></svg><span class="pause"></span></span>
+                <span class="track-info"><span class="song">Birds of a Feather</span><span class="by">Billie Eilish</span></span>
+              </button>
+              <span class="seek">
+                <span class="wave" aria-hidden="true"></span>
+                <input type="range" min="0" max="1000" value="0" aria-label="Позиція — Birds of a Feather">
+              </span>
+              <span class="length">0:47</span>
+            </li>
+            <li class="track" data-audio="assets/audio/chopin-prelude-4.mp3">
+              <button class="track-play" type="button" aria-label="Слухати Prelude No. 4">
+                <span class="transport"><svg viewBox="0 0 16 16" aria-hidden="true" class="triangle"><path fill="currentColor" d="M3 1.5v13L14 8Z"/></svg><span class="pause"></span></span>
+                <span class="track-info"><span class="song">Prelude No. 4</span><span class="by">Frédéric Chopin</span></span>
+              </button>
+              <span class="seek">
+                <span class="wave" aria-hidden="true"></span>
+                <input type="range" min="0" max="1000" value="0" aria-label="Позиція — Prelude No. 4">
+              </span>
+              <span class="length">2:58</span>
+            </li>
+            <li class="track" data-audio="assets/audio/the-world-we-know.mp3">
+              <button class="track-play" type="button" aria-label="Слухати The World We Know">
+                <span class="transport"><svg viewBox="0 0 16 16" aria-hidden="true" class="triangle"><path fill="currentColor" d="M3 1.5v13L14 8Z"/></svg><span class="pause"></span></span>
+                <span class="track-info"><span class="song">The World We Know</span><span class="by">Frank Sinatra</span></span>
+              </button>
+              <span class="seek">
+                <span class="wave" aria-hidden="true"></span>
+                <input type="range" min="0" max="1000" value="0" aria-label="Позиція — The World We Know">
+              </span>
+              <span class="length">3:14</span>
+            </li>
+            <li class="track" data-audio="assets/audio/track-02.mp3">
+              <button class="track-play" type="button" aria-label="Слухати Lujon">
+                <span class="transport"><svg viewBox="0 0 16 16" aria-hidden="true" class="triangle"><path fill="currentColor" d="M3 1.5v13L14 8Z"/></svg><span class="pause"></span></span>
+                <span class="track-info"><span class="song">Lujon</span><span class="by">Henry Mancini</span></span>
+              </button>
+              <span class="seek">
+                <span class="wave" aria-hidden="true"></span>
+                <input type="range" min="0" max="1000" value="0" aria-label="Позиція — Lujon">
+              </span>
+              <span class="length">0:28</span>
+            </li>
+          </ul>
+          <a class="pill outline demos" href="music.html" data-en="Listen to all demos">Слухати всі демо</a>
+          <audio preload="none" id="recording"></audio>
+          <p class="player-status" role="status"></p>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <section id="collaboration" class="bn-section bn-collab" aria-labelledby="bn-collab-title">
-    <div class="bn-wrap bn-collab-inner">
-      <div><div class="bn-eyebrow"><span data-en="Collaboration" data-ua="Співпраця">Співпраця</span></div>
-        <h2 id="bn-collab-title" class="bn-section-title" data-en="Concerts, events, new ideas" data-ua="Концерти, події, нові ідеї">Концерти, події, нові ідеї</h2>
-        <p class="bn-paragraph" data-en="Open to concert invitations, festivals and creative collaborations." data-ua="Відкритий до концертних запрошень, фестивалів та спільних творчих проєктів.">Відкритий до концертних запрошень, фестивалів та спільних творчих проєктів.</p>
-      </div>
-      <a class="bn-outline" href="contact.html"><span data-en="Get in touch" data-ua="Зв’язатися">Зв’язатися</span><span aria-hidden="true">→</span></a>
+    <div class="paper">
+      <section id="scores-preview" class="frame catalog" aria-labelledby="scores">
+        <div class="catalog-head">
+          <p class="eyebrow" data-en="Original arrangements">Авторські аранжування</p>
+          <h2 id="scores" data-en="Sheet music for bayan">Ноти для баяна</h2>
+        </div>
+        <div class="editions">
+          <a class="edition" href="score-birds.html">
+            <span class="book"><img src="assets/editions/birds/cover.jpg" alt="" loading="lazy" width="900" height="1272"></span>
+            <span class="book-title">Birds of a Feather</span>
+            <span class="pages" data-en="9 pages">9 сторінок</span>
+          </a>
+          <a class="edition" href="score-lujon.html">
+            <span class="book" id="lujon-cover"><img src="assets/editions/lujon/cover.jpg" alt="" loading="lazy" width="900" height="1125"></span>
+            <span class="book-title">Lujon</span>
+            <span class="pages" data-en="6 pages">6 сторінок</span>
+          </a>
+          <a class="edition" href="score-le-jouet.html">
+            <span class="book"><img src="assets/editions/le-jouet/cover.jpg" alt="" loading="lazy" width="900" height="1272"></span>
+            <span class="book-title">Le Jouet</span>
+            <span class="pages" data-en="6 pages">6 сторінок</span>
+          </a>
+          <a class="edition" href="score-amar-pelos-dois.html">
+            <span class="book"><img src="assets/editions/amar-pelos-dois/cover.jpg" alt="" loading="lazy" width="867" height="1300"></span>
+            <span class="book-title">Amar Pelos Dois</span>
+            <span class="pages" data-en="4 pages">4 сторінки</span>
+          </a>
+        </div>
+        <a href="scores.html" class="pill charcoal all-scores" data-en="Browse all sheet music">Переглянути всі ноти</a>
+      </section>
+      <section class="frame school" id="school" aria-labelledby="teaching">
+        <div class="school-copy">
+          <p class="eyebrow" data-en="BayaNova online school">Онлайн-школа BayaNova</p>
+          <h2 id="teaching" data-en="Beyond the printed page">Чого не видно в нотах</h2>
+          <p data-en="In the first bar of Lujon, I’ve used little crosses to mark the rasp of a güiro. How do you make that sound on a bayan? This is where I’d put down the pencil and pick up my instrument.">Хрестиками в першому такті «Lujon» я позначив шурхіт гуїро. А як видобути цей звук із баяна? Тут я б відклав олівець і взяв інструмент.</p>
+          <p data-en="I’m planning a subscription-based online school for bayan. Together we’ll work through passages like this one, phrase by phrase.">Я планую відкрити онлайн-школу баяна за підпискою. Там ми розбиратимемо такі місця разом, фразу за фразою.</p>
+        </div>
+        <div class="page-target">
+          <a href="score-lujon.html" class="folio" aria-label="Переглянути ноти Lujon" data-label="View the score for Lujon">
+            <img class="staff" src="assets/editions/lujon/sample.jpg" width="827" height="1070" alt="" loading="lazy">
+            <svg class="ink" viewBox="0 0 827 1070" aria-hidden="true"><path pathLength="1" d="M339 227C321 211 275 237 289 273C302 310 359 291 355 254C351 222 319 211 302 230" /></svg>
+            <span class="binding"></span>
+            <span class="leaf"><img src="assets/editions/lujon/cover.jpg" alt="" loading="lazy"></span>
+          </a>
+        </div>
+      </section>
     </div>
-  </section>
-</main>
-<footer class="bn-footer">
- <div class="bn-wrap bn-footer-grid">
-  <div class="bn-footer-brand"><a href="index.html" class="bn-footer-mark">BayaNova</a><p data-ua="Юрій Буднік · Сучасний баян" data-en="Yurij Budnik · Contemporary accordion">Юрій Буднік · Сучасний баян</p></div>
-  <nav class="bn-footer-nav" aria-label="Footer navigation">
-   <a href="music.html" data-ua="Музика" data-en="Music">Музика</a><a href="scores.html" data-ua="Ноти" data-en="Scores">Ноти</a>
-   <a href="biography.html" data-ua="Біографія" data-en="Biography">Біографія</a><a href="media.html" data-ua="Медіа" data-en="Media">Медіа</a>
-   <a href="concerts.html" data-ua="Концерти" data-en="Concerts">Концерти</a><a href="contact.html" data-ua="Контакти" data-en="Contact">Контакти</a>
-  </nav>
-  <div class="bn-footer-social">
-   <a href="https://www.youtube.com/@BudnikYura" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l8 5-8 5z" /></svg></a>
-   <a href="https://www.instagram.com/budnikyura/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.7" r=".7" fill="currentColor" stroke="none"/></svg></a>
-   <a href="https://www.facebook.com/boyan.yupiter" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span>f</span></a>
-  </div>
- </div>
-</footer>
+
+    <section id="video-preview" class="finale" aria-labelledby="performance">
+      <div class="stage">
+        <div class="frame stage-inner">
+          <picture>
+            <source media="(max-width: 760px), (max-aspect-ratio: 11/10)" srcset="assets/home/portrait.webp">
+            <img src="images/media/15.jpg" alt="" width="5472" height="3648" loading="lazy">
+          </picture>
+          <div class="stage-copy">
+            <p class="eyebrow" data-en="Performance video">Відео виступу</p>
+            <h2 id="performance">Take Off</h2>
+            <div class="video-actions">
+              <a class="pill watch" href="https://www.youtube.com/watch?v=lIz_NiETifc&amp;t=10s" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" class="triangle"><path fill="currentColor" d="M3 1.5v13L14 8Z"/></svg><span data-en="Watch">Дивитися</span></a>
+              <a class="underline" href="videos.html" data-en="All videos">Усі відео</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="collaboration" aria-labelledby="contact-title" class="frame collaboration">
+        <div>
+          <h2 id="contact-title" data-en="Concerts &amp; collaborations">Концерти й співпраця</h2>
+          <p data-en="If you’d like to hear BayaNova in your city, invite me to a festival or perform together, I’d love to hear from you.">Якщо хочете почути BayaNova у своєму місті, запросити мене на фестиваль чи зіграти разом, напишіть мені.</p>
+        </div>
+        <a href="contact.html" class="pill gold" data-en="Get in touch">Зв’язатися</a>
+      </section>
+    </section>
+  </main>
+  <footer class="frame">
+    <div class="foot-wrap">
+      <a class="brand" href="#top"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a>
+      <nav aria-label="Меню внизу сторінки" data-label="Footer">
+          <a href="music.html" data-en="Music">Музика</a>
+          <a href="scores.html" data-en="Sheet music">Ноти</a>
+          <a href="biography.html" data-en="Biography">Біографія</a>
+          <a href="concerts.html" data-en="Concerts">Концерти</a>
+          <a href="media.html" data-en="Media">Медіа</a>
+          <a class="compact-news" href="news.html" data-en="News">Новини</a>
+          <a href="contact.html" data-en="Contact">Контакти</a>
+      </nav>
+      <div class="social">
+        <a href="https://www.youtube.com/@BudnikYura" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="1.4" y="4.5" width="21.2" height="15" rx="4"/><path d="M10 8.5v7l5.8-3.5z" stroke="none" fill="currentColor"/></svg></a>
+        <a href="https://www.instagram.com/budnikyura/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.8"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.35" r="1.25" stroke="none" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/boyan.yupiter" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.5H14v-2c0-1.3.4-2 2.1-2H18V2.4C17.3 2.2 16.1 2 14.9 2 11.7 2 10 4 10 7.2v2.3H7V13h3v9Z" stroke="none" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <a class="back-top" href="#top" aria-label="Повернутися нагору" data-label="Back to top">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+  </a>
 </body>
 </html>

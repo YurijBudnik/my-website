@@ -1,124 +1,115 @@
-<!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<!doctype html>
+<html lang="uk">
 <head>
- <meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e0a07" media="(prefers-color-scheme: dark)">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Біографія | Yurij Budnik</title>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&amp;display=swap" rel="stylesheet">
- <link rel="stylesheet" href="style.css?v=8">
- <script src="site.js?v=5" defer></script>
- <link rel="stylesheet" href="biography-layout.css?v=4b0e6613cb">
- 
-<link rel="stylesheet" href="base.css?v=1"><link rel="stylesheet" href="dark-theme.css?v=3">
-<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/news-preview.html"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040405">
+  <meta name="description" content="Баяніст і аранжувальник Юрій Буднік. BayaNova — сольний концерт, музика, авторські ноти й відео виступів.">
+  <title>Біографія · Юрій Буднік</title>
+  <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/CormorantGaramond_400Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
+  <link rel="preload" href="assets/bio/11.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="homepage.css">
+  <script src="bio.js" defer></script>
+<link rel="stylesheet" href="bio.css">
 </head>
-<body class="page-biography">
-<header class="site-header">
- <div id="header-bar" class="responsive-header-bar">
-  <div class="header-main">
-   <a href="index.html" id="logo-link" class="logo-container">
-    <span id="logo-text" class="responsive-logo-text" data-en="Yurij Budnik" data-ua="Юрій Буднік">Юрій Буднік</span>
-    <span class="responsive-sub-text"><span class="main-letter" data-en="A" data-ua="А">А</span><span class="responsive-sub-text-lowercase" data-en="ccordionist" data-ua="кордеоніст">кордеоніст</span></span>
-   </a>
-   <nav id="desktop-nav" aria-label="Основне меню"><a href="biography.html" class="nav-link" data-en="Biography" data-ua="Біографія"><span class="nav-label">Біографія</span><span class="nav-size" aria-hidden="true">Biography</span><span class="nav-size" aria-hidden="true">Біографія</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="concerts.html" class="nav-link" data-en="Concerts" data-ua="Концерти"><span class="nav-label">Концерти</span><span class="nav-size" aria-hidden="true">Concerts</span><span class="nav-size" aria-hidden="true">Концерти</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="media.html" class="nav-link" data-en="Media" data-ua="Медіа"><span class="nav-label">Медіа</span><span class="nav-size" aria-hidden="true">Media</span><span class="nav-size" aria-hidden="true">Медіа</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="./news.html" class="nav-link" data-en="News" data-ua="Новини"><span class="nav-label">Новини</span><span class="nav-size" aria-hidden="true">News</span><span class="nav-size" aria-hidden="true">Новини</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="./contact.html" class="nav-link" data-en="Contact" data-ua="Контакти"><span class="nav-label">Контакти</span><span class="nav-size" aria-hidden="true">Contact</span><span class="nav-size" aria-hidden="true">Контакти</span><span class="nav-underline" aria-hidden="true"></span></a><div class="language-switch"><button type="button" id="desk-btn-ua" onclick="setLang(event,'ua')" aria-pressed="true">UA</button><span aria-hidden="true">|</span><button type="button" id="desk-btn-en" onclick="setLang(event,'en')" aria-pressed="false">EN</button></div></nav>
-  </div>
-  <button type="button" id="mobile-menu-btn" aria-label="Меню" aria-controls="mobile-menu" aria-expanded="false">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path id="line-top" d="M4 6h16"/><path id="line-mid" d="M4 12h16"/><path id="line-bot" d="M4 18h16"/></svg>
-  </button>
- </div>
- <div id="mobile-menu" class="mobile-menu-grid" aria-hidden="true" inert>
-  <div class="mobile-menu-clip">
-   <div class="mobile-menu-inner"><nav aria-label="Мобільне меню"><a href="biography.html" class="nav-link" data-en="Biography" data-ua="Біографія"><span class="nav-label">Біографія</span><span class="nav-size" aria-hidden="true">Biography</span><span class="nav-size" aria-hidden="true">Біографія</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="concerts.html" class="nav-link" data-en="Concerts" data-ua="Концерти"><span class="nav-label">Концерти</span><span class="nav-size" aria-hidden="true">Concerts</span><span class="nav-size" aria-hidden="true">Концерти</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="media.html" class="nav-link" data-en="Media" data-ua="Медіа"><span class="nav-label">Медіа</span><span class="nav-size" aria-hidden="true">Media</span><span class="nav-size" aria-hidden="true">Медіа</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="./news.html" class="nav-link" data-en="News" data-ua="Новини"><span class="nav-label">Новини</span><span class="nav-size" aria-hidden="true">News</span><span class="nav-size" aria-hidden="true">Новини</span><span class="nav-underline" aria-hidden="true"></span></a>
-<a href="./contact.html" class="nav-link" data-en="Contact" data-ua="Контакти"><span class="nav-label">Контакти</span><span class="nav-size" aria-hidden="true">Contact</span><span class="nav-size" aria-hidden="true">Контакти</span><span class="nav-underline" aria-hidden="true"></span></a></nav><div class="language-switch"><button type="button" id="btn-ua" onclick="setLang(event,'ua')" aria-pressed="true">UA</button><span aria-hidden="true">|</span><button type="button" id="btn-en" onclick="setLang(event,'en')" aria-pressed="false">EN</button></div></div>
-  </div>
- </div>
-</header>
-<main class="biography-main w-full flex flex-col md:flex-row">
-    
-    <!-- 1. Фотографія (Ліворуч на десктопі / Зверху на мобільному) -->
-    <div class="biography-portrait w-full h-[50vh] md:w-1/2 flex-shrink-0 overflow-hidden">
-      <img 
-        src="biography-photo.jpg" 
-        alt="Yurij Budnik" 
-        class="w-full h-full object-cover object-center"
-      >
-    </div>
-
-    <!-- 2. Текстовий блок (Праворуч на десктопі / Знизу на мобільному) -->
-    <div class="biography-copy w-full md:w-1/2 px-6 sm:px-10 md:pl-10 md:pr-8 lg:pr-14 pt-8 md:pt-12 pb-16 md:pb-20 flex flex-col justify-start">
-      
-      <!-- Тонкий заголовок Biography / Біографія -->
-      <h1 class="site-title biography-title" data-page-title data-en="Biography" data-ua="Біографія">
-        Біографія
-      </h1>
-
-      <!-- Текст біографії: оптимальний гармонійний розмір та тонке накреслення -->
-      <div class="space-y-5 text-gray-800 font-serif text-base sm:text-lg lg:text-xl font-light leading-relaxed tracking-normal">
-        
-        <p data-en="Yurij Budnik is a Ukrainian accordionist, composer, and arranger. His work brings together classical music, Ukrainian folk melodies, jazz, and contemporary popular music. His solo programmes feature original compositions and his own arrangements, exploring the accordion’s expressive possibilities across a range of musical styles."
-           data-ua="Юрій Буднік — український баяніст, композитор та аранжувальник. Його творчість поєднує академічну музику, українські народні мелодії, джаз і сучасну естраду. У сольних програмах звучать власні твори та авторські обробки, які розкривають баян у різних музичних стилях.">
-          Юрій Буднік — український баяніст, композитор та аранжувальник. Його творчість поєднує академічну музику, українські народні мелодії, джаз і сучасну естраду. У сольних програмах звучать власні твори та авторські обробки, які розкривають баян у різних музичних стилях.
-        </p>
-
-        <p data-en="Yurij’s repertoire includes classical works, Ukrainian songs, French chansons from the repertoires of Édith Piaf and Patricia Kaas, songs performed by Marlene Dietrich, jazz standards, and contemporary pop music. Working across genres is an integral part of his practice as both a performer and a composer. He writes for solo accordion and accordion duo, and creates arrangements of Ukrainian folk music."
-           data-ua="Репертуар Юрія охоплює класичні композиції, українські пісні, французький шансон із репертуару Едіт Піаф і Патрісії Каас, пісні Марлен Дітріх, джазові стандарти та сучасну попмузику. Робота з різним музичним матеріалом є важливою частиною його виконавської та композиторської практики. Він пише для баяну соло й дуету баяністів, створює аранжування та обробки української народної музики.">
-          Репертуар Юрія охоплює класичні композиції, українські пісні, французький шансон із репертуару Едіт Піаф і Патрісії Каас, пісні Марлен Дітріх, джазові стандарти та сучасну попмузику. Робота з різним музичним матеріалом є важливою частиною його виконавської та композиторської практики. Він пише для баяну соло й дуету баяністів, створює аранжування та обробки української народної музики.
-        </p>
-
-        <p data-en="His introduction to music began in childhood with an accordion received as a birthday gift. He later learned to play several other instruments and gained his first stage experience during his school years, performing and accompanying singers, dancers, and a choir. He continued his professional education at music college, Mykolaiv University of Culture, and Odesa Music Academy. He has won prizes at interregional and international accordion competitions, including third prize at a competition in Drohobych and first prize at the “Contemporary Rhythms” International Competition."
-           data-ua="Знайомство з музикою розпочалося в дитинстві — з баяна, подарованого на день народження. Згодом Юрій опанував й інші інструменти, а перший сценічний досвід здобув у шкільні роки, виступаючи та акомпануючи вокалістам, танцюристам і хору. Професійну освіту продовжив у музичному училищі, Миколаївському університеті культури та Одеській музичній академії. Став лауреатом міжрегіонального й міжнародного конкурсів баяністів, зокрема здобув третє місце на конкурсі в Дрогобичі, та перше місце на міжнародному конкурсі &quot;Сучасні Ритми&quot;.">
-          Знайомство з музикою розпочалося в дитинстві — з баяна, подарованого на день народження. Згодом Юрій опанував й інші інструменти, а перший сценічний досвід здобув у шкільні роки, виступаючи та акомпануючи вокалістам, танцюристам і хору. Професійну освіту продовжив у музичному училищі, Миколаївському університеті культури та Одеській музичній академії. Став лауреатом міжрегіонального й міжнародного конкурсів баяністів, зокрема здобув третє місце на конкурсі в Дрогобичі, та перше місце на міжнародному конкурсі "Сучасні Ритми".
-        </p>
-
-        <p data-en="Much of his musical career has been connected with Odesa. Yurij performed with the folk music ensembles “Mozaika” and “Odeski Muzyky” and worked at the Odesa Philharmonic as an accompanist and solo artist. Alongside his concert work, he taught at Odesa Music School No. 4."
-           data-ua="Значна частина його творчого шляху пов’язана з Одесою. Юрій виступав у складі ансамблів народної музики «Мозаїка» та «Одеські музики», працював в Одеській філармонії як акомпаніатор і сольний артист. Поряд із концертною діяльністю викладав в Одеській музичній школі № 4.">
-          Значна частина його творчого шляху пов’язана з Одесою. Юрій виступав у складі ансамблів народної музики «Мозаїка» та «Одеські музики», працював в Одеській філармонії як акомпаніатор і сольний артист. Поряд із концертною діяльністю викладав в Одеській музичній школі № 4.
-        </p>
-
-        <p data-en="Collaborations with the popular music groups “Pliazh Bordo” and “Show Group Bessarabia” broadened his stage experience. Bessarabia’s performances combined live accordion playing with elements of theatre and choreography. Yurij also produced backing tracks for the group, helping to shape its musical sound."
-           data-ua="Співпраця з естрадними колективами «Пляж Бордо» і «Шоу-гурт Бесарабія» розширила його сценічний досвід. У програмах «Бесарабії» жива гра на баяні поєднувалася з театральними та хореографічними елементами. Для колективу Юрій також створював фонограми, працюючи над його музичним звучанням.">
-          Співпраця з естрадними колективами «Пляж Бордо» і «Шоу-гурт Бесарабія» розширила його сценічний досвід. У програмах «Бесарабії» жива гра на баяні поєднувалася з театральними та хореографічними елементами. Для колективу Юрій також створював фонограми, працюючи над його музичним звучанням.
-        </p>
-
-        <p data-en='The pandemic offered an opportunity to reconsider his artistic direction and marked the beginning of a dedicated solo career. Bringing together his experience as a classical performer, ensemble musician, and arranger, Yurij turned his focus to developing his own concert programmes and original music.'
-           data-ua='Період пандемії став часом переосмислення творчих планів і початком окремого сольного напряму. У ньому Юрій об’єднав досвід академічного виконавця, ансамблевого музиканта й аранжувальника, зосередившись на власних концертних програмах та авторській музиці.'>
-          Період пандемії став часом переосмислення творчих планів і початком окремого сольного напряму. У ньому Юрій об’єднав досвід академічного виконавця, ансамблевого музиканта й аранжувальника, зосередившись на власних концертних програмах та авторській музиці.
-        </p>
-
-      </div>
-
-      <!-- Блок Цитат знизу -->
-      <div class="mt-12 pt-8 border-t border-gray-200 space-y-8">
-        <div class="border-l-2 border-gray-300 pl-4 sm:pl-6 space-y-2">
-          <p class="text-gray-700 italic font-serif text-base sm:text-lg lg:text-xl font-light leading-relaxed" 
-             data-en='"Yurij Budnik showed an astonishing command of keyboard tone and color... the sign he is already a true artist. It was a spellbinding experience."'
-             data-ua='"Юрій Буднік продемонстрував дивовижне володіння тембром та барвами інструменту... ознака того, що він вже справжній артист. Це був заворожуючий досвід."'>
-            "Yurij Budnik showed an astonishing command of keyboard tone and color... the sign he is already a true artist. It was a spellbinding experience."
-          </p>
-          <p class="text-sm text-gray-500 font-sans tracking-wide" data-en="— The Guardian" data-ua="— The Guardian">— The Guardian</p>
+<body id="top">
+  <a class="skip" href="#story" data-en="Skip to biography">До біографії</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <a class="brand" href="index.html"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a>
+      <nav aria-label="Основне меню" data-label="Main navigation">
+          <a href="biography.html" aria-current="page" data-en="Biography">Біографія</a>
+          <a href="concerts.html" data-en="Concerts">Концерти</a>
+          <a href="media.html" data-en="Media">Медіа</a>
+          <a href="news.html" data-en="News">Новини</a>
+          <a href="contact.html" data-en="Contact">Контакти</a>
+      </nav>
+      <div class="tools">
+        <div class="languages" role="group" aria-label="Мова" data-label="Language">
+          <button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
-
-        <div class="border-l-2 border-gray-300 pl-4 sm:pl-6 space-y-2">
-          <p class="text-gray-700 italic font-serif text-base sm:text-lg lg:text-xl font-light leading-relaxed" 
-             data-en='"Yurij Budnik playing is in a rare class - sensitive and emotionally intuitive."'
-             data-ua='"Гра Будніка належить до рідкісного класу — чутлива та емоційно інтуїтивна."'>
-            "Yurij Budnik playing is in a rare class - sensitive and emotionally intuitive."
-          </p>
-          <p class="text-sm text-gray-500 font-sans tracking-wide" data-en="— BBC Music Magazine" data-ua="— BBC Music Magazine">— BBC Music Magazine</p>
-        </div>
+        <button type="button" class="menu-button" aria-label="Відкрити меню" data-label="Open menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button>
       </div>
-
     </div>
-
-  </main>
+  </header>
+  <dialog id="mobile-nav" class="menu" aria-label="Меню" data-label="Menu">
+    <div class="menu-bar"><a class="brand" href="index.html"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a><button type="button" class="close" aria-label="Закрити меню" data-label="Close menu"></button></div>
+    <nav>
+          <a href="biography.html" aria-current="page" data-en="Biography">Біографія</a>
+          <a href="concerts.html" data-en="Concerts">Концерти</a>
+          <a href="media.html" data-en="Media">Медіа</a>
+          <a href="news.html" data-en="News">Новини</a>
+          <a href="contact.html" data-en="Contact">Контакти</a>
+          <a href="music.html" data-en="Recordings">Музика</a>
+          <a href="scores.html" data-en="Sheet music">Ноти</a>
+    </nav>
+  </dialog>
+  <main class="bio"><section class="bioCover">
+<img src="assets/bio/11.webp" width="1536" height="1024" fetchpriority="high" alt="">
+<div><small data-en="Biography">Біографія</small><h1 data-en="Yurij Budnik">Юрій Буднік</h1>
+<p data-en="Ukrainian bayan player, composer and arranger">Український баяніст, композитор і аранжувальник</p></div>
+<a href="#story" aria-label="Читати далі" data-label="Read more">﹀</a></section>
+<section class="bioPaper" id="story"><article><div><small data-en="Early years">Початок творчого шляху</small><h2><span data-en="My first">Перший</span> <em data-en="bayan">баян</em></h2></div><div><p data-en="I got a bayan for my birthday. While still at school, I played solo and accompanied singers, dancers and a choir.">На день народження мені подарували баян. Ще школярем я грав соло й акомпанував співакам, танцюристам і хору.</p>
+<blockquote data-en="With dancers, I followed their steps. With singers, I waited for a breath.">У танці я стежив за кроком. Зі співаком чекав на вдих.</blockquote>
+</div></article><article id="education"><div><small data-en="Studies and competitions">НАВЧАННЯ Й КОНКУРСИ</small>
+<h2 data-en="Education">Освіта</h2>
+</div><div><p data-en="After music college I studied at Mykolaiv University of Culture and the Odesa Music Academy.">Після музичного училища я навчався в Миколаївському університеті культури та Одеській музичній академії.</p>
+<p data-en="I came third at the bayan competition in Drohobych and first at the international Modern Rhythms competition.">На конкурсі баяністів у Дрогобичі я здобув третє місце, а на міжнародному конкурсі «Сучасні ритми» — перше.</p>
+</div></article></section><article class="bioScene"><img loading="lazy" src="assets/bio/1n.webp" width="1448" height="1086" alt="Виступ у камерному залі"><div><small data-en="Odesa">ОДЕСА</small>
+<h2 data-en="Philharmonic">Філармонія</h2>
+<p data-en="I performed as a soloist and accompanist at the Odesa Philharmonic.">В Одеській філармонії я виступав як соліст і акомпаніатор.</p>
+<p data-en="When playing with a clarinettist I love to take over a sustained note so gently that you cannot tell where the clarinet ends and the bayan begins.">У дуеті з кларнетом люблю підхопити довгу ноту так, щоб слухач не помітив, де замовк кларнет і зазвучав баян.</p>
+</div></article><div class="gallery trio"><img loading="lazy" src="assets/bio/2n.webp" width="1152" height="2048" alt="Біля рояля"><img loading="lazy" src="assets/bio/3n.webp" width="1448" height="1086" alt="Разом із колегами"><img loading="lazy" src="assets/bio/7.webp" width="920" height="1632" alt="Дует із кларнетом"></div><section class="bioPaper"><article class="pair"><img loading="lazy" src="assets/bio/13.webp" width="1248" height="832" alt="Ансамбль «Одеські музики»"><div><small data-en="Folk ensemble">АНСАМБЛЬ НАРОДНОЇ МУЗИКИ</small>
+<h2 data-en="Odesa Musicians">Одеські музики</h2>
+<p data-en="In Odesa I played in the folk ensembles Mozaika and Odesa Musicians.">В Одесі я грав в ансамблях народної музики «Мозаїка» й «Одеські музики».</p>
+<p data-en="Alongside violin and double bass, the bayan keeps changing roles. One moment I lead the melody. A bar later I join the bass to keep time for the violinist.">Поруч зі скрипкою та контрабасом у баяна щоразу інша роль. Щойно ведеш мелодію, а за такт уже граєш із басом і тримаєш ритм для скрипаля.</p>
+</div></article></section><article class="bioScene"><img loading="lazy" src="assets/bio/14.webp" width="1248" height="832" alt="Акомпанемент вокалістці"><div><small data-en="Teaching">ВИКЛАДАННЯ</small>
+<h2 data-en="Music school">Музична школа</h2>
+<p data-en="Alongside performing I taught at Odesa Music School No. 4.">Паралельно з концертами я викладав в Одеській музичній школі № 4.</p>
+<blockquote data-en="How can a phrase flow in one breath if you need to reverse the bellows halfway through?">Як зіграти фразу на одному диханні, якщо посеред неї треба змінити напрямок руху міха?</blockquote>
+<p data-en="Sometimes you find the answer by singing it first.">Іноді, щоб почути відповідь, варто спершу заспівати.</p>
+</div></article><article class="show"><div><small data-en="Show band">ШОУ-ГУРТ</small>
+<h2 data-en="Besarabia">Бесарабія</h2>
+</div><p data-en="I performed with Pliazh Bordo and the show band Besarabia. With Besarabia I played bayan, danced and took part in theatrical performances.">Я виступав із гуртом «Пляж Бордо» та шоу-гуртом «Бесарабія». У «Бесарабії» я грав на баяні, танцював і брав участь у театралізованих номерах.</p>
+</article><div class="gallery four"><img loading="lazy" src="assets/bio/8.webp" width="2048" height="1366" alt="Бесарабія · Сценічний портрет"><img loading="lazy" src="assets/bio/3.webp" width="1122" height="1707" alt="Бесарабія · Танець"><img loading="lazy" src="assets/bio/19.webp" width="1352" height="2048" alt="Бесарабія · Баян"><img loading="lazy" src="assets/bio/20.webp" width="2048" height="1251" alt="Бесарабія · Театралізований виступ"></div><article class="bioScene reverse"><img loading="lazy" src="assets/bio/21.webp" width="2048" height="1342" alt="На сцені з «Бесарабією»"><div><blockquote data-en="Part of my work happened backstage.">Частина моєї роботи залишалася за лаштунками.</blockquote>
+<p data-en="I made backing tracks for the band. In the studio I had to hear where the live bayan would come in, where the singer would breathe and where the music would pause before the next movement.">Я створював для гурту фонограми. Ще в студії треба було почути, де вступить живий баян, де співак візьме дихання, а де музика на мить завмре перед наступним рухом.</p>
+</div></article><section class="bioPaper"><article class="pair solo"><img loading="lazy" src="assets/bio/biography-photo.webp" width="1535" height="2047" alt="Юрій Буднік із баяном"><div><small data-en="My own programme">ВЛАСНА ПРОГРАМА</small>
+<h2 data-en="Solo career">Сольна кар’єра</h2>
+<p data-en="During the pandemic I started working on a solo programme. After years in ensembles I wanted to keep one moment alive. You are still playing your phrase when someone else picks it up.">Під час пандемії я взявся за власну сольну програму. Після багатьох років в ансамблях мені хотілося зберегти одну мить. Ти ще ведеш свою фразу, а хтось поруч уже підхоплює її.</p>
+<blockquote data-en="How do you keep that feeling when you are alone on stage?">Як зберегти це відчуття, коли на сцені ти один?</blockquote>
+<p data-en="In my mind I assign parts to musicians. A violin would enter here, a clarinet would answer there. Then I find a voice for each on the bayan.">Я подумки роздаю партії музикантам. Тут вступила б скрипка, тут їй відповів би кларнет. А тоді шукаю для кожного з них свій голос на баяні.</p>
+</div></article><div class="gallery duo"><img loading="lazy" src="assets/bio/22.webp" width="1632" height="1070" alt="Баян і скрипка"><img loading="lazy" src="assets/bio/contest.webp" width="1252" height="1875" alt="Виступ на конкурсі"></div><p data-en="I write solos and duets for bayan and arrange Ukrainian folk songs. My repertoire spans classical music, French chanson, jazz and contemporary pop.">Я пишу для баяна соло й дуету, обробляю українські народні пісні. У моєму репертуарі поруч звучать класика, французький шансон, джаз і сучасна попмузика.</p>
+</section><section class="nova"><small data-en="My new project">МІЙ НОВИЙ ПРОЄКТ</small>
+<h2><img loading="lazy" src="assets/home/philosophy-bayanova.png" width="1846" height="852" alt="BayaNova"></h2><div class="motto" data-en="A bayan has one set of bellows.">У баяна один міх.</div><em data-en="Each voice breathes in its own way.">А в кожного голосу — своє дихання.</em><div class="columns"><div><h3 data-en="A new sound">Нове звучання</h3>
+<p data-en="BayaNova is a direction I am developing in bayan music. The bass keeps the pulse, the melody sings freely and another voice emerges between them.">BayaNova — напрям баянної музики, який я розвиваю. Бас тримає пульс, мелодія вільно співає, а між ними озивається ще один голос.</p>
+</div><div><h3 data-en="Solo concert">Сольний концерт</h3>
+<p data-en="In my BayaNova concert I explore this sound through my own arrangements of contemporary songs and instrumental pieces for solo bayan.">На концерті BayaNova я представляю цей напрям у власних аранжуваннях сучасних пісень та інструментальних творів для баяна соло.</p>
+</div><div><h3 data-en="Online programme">Онлайн-програма</h3>
+<p data-en="I am preparing a subscription programme for bayan players. In BayaNova lessons I will show you how to shape several independent voices with one set of bellows.">Готую програму навчання гри на баяні за підпискою. На заняттях BayaNova покажу, як вести кілька незалежних голосів одним міхом.</p>
+</div></div><a class="pill gold" href="music.html" data-en="▶　Listen to demos">▶　Слухати демо</a></section></main>
+  <footer class="frame">
+    <div class="foot-wrap">
+      <a class="brand" href="#top"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a>
+      <nav aria-label="Меню внизу сторінки" data-label="Footer">
+          <a href="music.html" data-en="Music">Музика</a>
+          <a href="scores.html" data-en="Sheet music">Ноти</a>
+          <a href="biography.html" aria-current="page" data-en="Biography">Біографія</a>
+          <a href="concerts.html" data-en="Concerts">Концерти</a>
+          <a href="media.html" data-en="Media">Медіа</a>
+          <a class="compact-news" href="news.html" data-en="News">Новини</a>
+          <a href="contact.html" data-en="Contact">Контакти</a>
+      </nav>
+      <div class="social">
+        <a href="https://www.youtube.com/@BudnikYura" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="1.4" y="4.5" width="21.2" height="15" rx="4"/><path d="M10 8.5v7l5.8-3.5z" stroke="none" fill="currentColor"/></svg></a>
+        <a href="https://www.instagram.com/budnikyura/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.8"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.35" r="1.25" stroke="none" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/boyan.yupiter" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.5H14v-2c0-1.3.4-2 2.1-2H18V2.4C17.3 2.2 16.1 2 14.9 2 11.7 2 10 4 10 7.2v2.3H7V13h3v9Z" stroke="none" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <a class="back-top" href="#top" aria-label="Повернутися нагору" data-label="Back to top">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+  </a>
 </body>
 </html>

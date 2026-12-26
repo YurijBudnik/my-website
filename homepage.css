@@ -414,3 +414,13 @@ footer.frame {position:relative;z-index:1;padding:0 var(--inset);background:var(
 @media(prefers-reduced-motion:reduce) {
   .back-top,.back-top:hover svg {transition:none;transform:none}
 }
+
+/* Shared six-item BayaNova navigation */
+.mast nav:has(a[href="news.html"]) {white-space:nowrap;gap:min(2.43vw,calc(35 * var(--u)))}
+@media(max-width:1100px) {
+  .mast nav:has(a[href="news.html"]) {gap:1.7vw;font-size:.885rem}
+}
+@media(max-width:950px),(min-aspect-ratio:22/10) {
+  .mast nav:has(a[href="news.html"]) {display:none}
+  .mast:has(a[href="news.html"]) .menu-button {display:block;margin-left:.6em}
+}

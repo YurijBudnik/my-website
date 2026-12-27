@@ -11,10 +11,10 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/news/hymne-cover.webp" fetchpriority="high">
   <link rel="stylesheet" href="homepage.css">
-  <link rel="stylesheet" href="news-bellows.css">
-  <script src="news-stories.js" defer></script>
+  <link rel="stylesheet" href="news-bellows.css?v=2">
+  <script src="news-stories.js?v=2" defer></script>
   <script src="news-bellows.js" defer></script>
-  <script src="news-page.js" defer></script>
+  <script src="news-page.js?v=2" defer></script>
 </head>
 <body id="top" class="journal-page">
   <a class="skip" href="#news" data-en="Skip to news">До новин</a>
@@ -162,7 +162,13 @@
           <div class="article-copy">
             <p class="eyebrow"></p>
             <h2 id="article-title" tabindex="-1"></h2>
+            <p class="event-line"></p>
             <div class="prose"></div>
+            <section class="performers" aria-labelledby="cast-heading">
+              <h3 id="cast-heading"></h3>
+              <ul></ul>
+              <p class="credit"></p>
+            </section>
           </div>
           <figure>
             <button class="poster" type="button" aria-haspopup="dialog">
@@ -180,7 +186,7 @@
     <section id="collaboration" aria-labelledby="contact-title" class="frame collaboration">
       <h2 id="contact-title" data-en="Concerts &amp; collaborations">Концерти й співпраця</h2>
       <a href="contact.html" class="pill gold" data-en="Get in touch">Зв’язатися</a>
-  <a class="back-top shown" href="#top" aria-label="Повернутися нагору" data-label="Back to top">
+  <a class="news-top" href="#top" aria-label="Повернутися нагору" data-label="Back to top">
     <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
   </a>
     </section>

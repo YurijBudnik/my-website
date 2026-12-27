@@ -15,11 +15,21 @@ window.BAYANOVA_STORIES = [
       place: "Одеса",
       venue: "Золота зала Літературного музею",
       posterAlt: "Оригінальна афіша концерту «Гімн кохання» Одеської обласної філармонії",
+      articleTitle: "Гімн кохання.",
       paragraphs: [
-        "22 квітня о 15:30 у Золотій залі Одеського літературного музею відбувся концерт пам’яті Едіт Піаф. Одеська обласна філармонія представила «Гімн кохання» в циклі «Музика для душі».",
-        "У музичному портреті Піаф голос Олени Ріхтер (сопрано) поєднався зі звучанням баяна Юрія Будніка, фортепіано Віоли Демидової та ударних Олександра Омельченка.",
-        "Вів концерт Сергій Сеславинський."
-      ]
+        "Є голоси, які неможливо сплутати з іншими. І є пісні, в яких навіть пауза має власну інтонацію.",
+        "Особливе задоволення для мене — працювати з музикою Едіт Піаф. Її пісні вимагають від акомпаніатора виняткової чутливості до найтонших агогічних відхилень, до дихання солістки, до ледь помітних змін у тембрі голосу. Часом достатньо одного руху міхом, щоб змінити емоційний відтінок цілої фрази.",
+        "У концертній програмі «Гімн кохання», присвяченій пам’яті Едіт Піаф, разом із прекрасною Оленою Ріхтер та моїми колегами по сцені ми звертаємося до музики, в якій за кількома хвилинами звучання нерідко стоїть ціле людське життя."
+      ],
+      castTitle: "На сцені",
+      cast: [
+        "Олена Ріхтер — сопрано",
+        "Юрій Буднік — баян",
+        "Віола Демидова — фортепіано, заслужена артистка України",
+        "Олександр Омельченко — ударні",
+        "Сергій Сеславинський — ведучий"
+      ],
+      credit: "Одеська обласна філармонія. Абонемент №16 «Музика для душі»."
     },
     en: {
       alt: "A sepia portrait of Édith Piaf",
@@ -29,11 +39,21 @@ window.BAYANOVA_STORIES = [
       place: "Odesa",
       venue: "Golden Hall of the Literary Museum",
       posterAlt: "Original Odesa Regional Philharmonic poster for Hymn to Love",
+      articleTitle: "Hymn to Love.",
       paragraphs: [
-        "On 22 April at 15:30, the Golden Hall of the Odesa Literary Museum hosted a tribute to Édith Piaf. The Odesa Regional Philharmonic presented Hymn to Love as part of its Music for the Soul series.",
-        "The portrait of Piaf brought together soprano Olena Rikhter, Yurij Budnik on bayan, Viola Demydova on piano and Oleksandr Omelchenko on percussion.",
-        "Serhii Seslavynskyi hosted the concert."
-      ]
+        "Some voices are unmistakable. And in some songs, even a pause has an inflection of its own.",
+        "Working with Édith Piaf’s music is a particular pleasure for me. Her songs demand that an accompanist be exceptionally sensitive to the subtlest fluctuations in tempo, to the soloist’s breathing, to barely perceptible changes in the colour of her voice. Sometimes a single movement of the bellows is enough to change the emotional shading of an entire phrase.",
+        "In “Hymn to Love”, a concert programme dedicated to the memory of Édith Piaf, I join the wonderful Olena Rikhter and my fellow musicians in exploring music in which a few minutes of sound often hold an entire lifetime."
+      ],
+      castTitle: "On stage",
+      cast: [
+        "Olena Rikhter — soprano",
+        "Yurij Budnik — bayan",
+        "Viola Demydova — piano, Honoured Artist of Ukraine",
+        "Oleksandr Omelchenko — percussion",
+        "Serhii Seslavynskyi — host"
+      ],
+      credit: "Odesa Regional Philharmonic. Subscription Series No. 16, “Music for the Soul”."
     }
   },
   {

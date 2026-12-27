@@ -67,10 +67,20 @@
     const entry=current(), text=entry[lang];
     const date=new Intl.DateTimeFormat(local('uk-UA','en-GB'),{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(entry.published));
     $('.sheet .eyebrow').textContent=local('Архів   ·   Допис від ','Archive   ·   Posted on ')+date;
-    $('#article-title').textContent=text.title;
-    $('.prose').replaceChildren(...text.paragraphs.map(p=>{
-      const el=document.createElement('p'); el.textContent=p; return el;
-    }));
+    function node(tag,value) {
+      const el=document.createElement(tag);
+      el.textContent=value;
+      return el;
+    }
+    const title=$('#article-title');
+    title.textContent=text.articleTitle||text.title;
+    if(text.subtitle) title.append(' ',node('span',text.subtitle));
+    $('.event-line').textContent=[text.date,[text.place,text.venue].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+    $('.prose').replaceChildren(...text.paragraphs.map(p=>node('p',p)));
+    $('.performers').hidden=!text.cast?.length;
+    $('#cast-heading').textContent=text.castTitle||'';
+    $('.performers ul').replaceChildren(...(text.cast||[]).map(name=>node('li',name)));
+    $('.credit').textContent=text.credit||'';
     $('.poster img').src=entry.poster;
     $('.poster img').alt=text.posterAlt;
     $('.poster').setAttribute('aria-label',local('Збільшити афішу','Enlarge poster'));
@@ -95,10 +105,23 @@
     }
     scrollFrame=requestAnimationFrame(move);
   }
+  // Long articles can push the poster several screens below the title.
+  const posterFigure=$('.sheet figure');
+  const reveal='IntersectionObserver' in window && new IntersectionObserver(entries=>{
+    if(expanded && entries.some(item=>item.isIntersecting)) {
+      posterFigure.classList.add('in-view');
+      reveal.unobserve(posterFigure);
+    }
+  });
   function article(open,scroll=true) {
     if (open===expanded) return;
     if (open) renderArticle();
     expanded=open;
+    if(reveal) {
+      reveal.unobserve(posterFigure);
+      posterFigure.classList.remove('in-view');
+      if(open) reveal.observe(posterFigure);
+    }
     sheet.classList.toggle('open',open);
     sheet.inert=!open;
     sheet.setAttribute('aria-hidden',!open);
@@ -143,16 +166,16 @@
     copy.inert=visibility<.8;
     photo.inert=visibility<.8;
   }
-  function settle(to) {
+  function settle(to, released=false) {
     cancelAnimationFrame(frame);
     target=to;
     const from=position, delta=to-from;
     if (reduce.matches || Math.abs(delta)<.001) { paint(to); frame=0; return; }
-    const duration=Math.min(840,320+Math.abs(delta)*440);
+    const duration=released ? 180+Math.abs(delta)*275 : Math.min(840,320+Math.abs(delta)*440);
     const start=performance.now();
     function tick(now) {
       const t=Math.min(1,Math.max(0,(now-start)/duration));
-      const u=t*t*(3-2*t);
+      const u=released ? 1-(1-t)**3 : t*t*(3-2*t);
       paint(from+delta*u);
       frame=t<1 ? requestAnimationFrame(tick) : 0;
     }
@@ -193,45 +216,57 @@
     }
   },{passive:false});
 
+  // Follow horizontal movement at the display refresh rate. Keep the
+  // browser in charge of vertical panning and two-finger zoom.
   let suppressClick=false;
-  stage.addEventListener('pointerdown',e=>{
+  gallery.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button!==0 || drag) return;
     suppressClick=false;
-    if (!e.isPrimary || e.button!==0 || e.target.closest('.expand')) return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),moving:false};
+    if(e.pointerType==='mouse' && (!stage.contains(e.target)||e.target.closest('.expand'))) return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,moving:false};
   });
-  stage.addEventListener('pointermove',e=>{
-    if(!drag || drag.id!==e.pointerId) return;
-    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    if(!drag.moving) {
+  gallery.addEventListener('pointermove',e=>{
+    const d=drag;
+    if(!d || d.id!==e.pointerId) return;
+    const dx=e.clientX-d.x, dy=e.clientY-d.y;
+    if(!d.moving) {
       if(Math.max(Math.abs(dx),Math.abs(dy))<6) return;
-      if(Math.abs(dx)<Math.abs(dy)) {drag=null;return}
-      stage.setPointerCapture(e.pointerId);
+      if(Math.abs(dx)<=Math.abs(dy)) {drag=null;return}
+      gallery.setPointerCapture(e.pointerId);
       stage.classList.add('dragging');
       cancelAnimationFrame(frame);
+      frame=0;
       article(false,false);
-      drag.moving=true; suppressClick=true;
-      drag.start=position;
-      drag.width=Math.min(innerWidth*.61,stage.clientWidth*.314);
+      d.moving=true;
+      suppressClick=true;
+      d.start=position;
+      d.width=Math.min(gallery.clientWidth*.62,stage.clientWidth*.314);
     }
-    drag.shift=Math.max(-1,Math.min(1,-dx/drag.width));
-    if(!reduce.matches) paint(drag.start+drag.shift);
+    d.shift=Math.max(-1,Math.min(1,-dx/d.width));
+    if(!reduce.matches && !frame) frame=requestAnimationFrame(()=>{
+      frame=0;
+      if(drag===d) paint(d.start+d.shift);
+    });
   });
   function release(e) {
-    if (!drag || e.pointerId!==drag.id) return;
     const d=drag;
+    if(!d || e.pointerId!==d.id) return;
+    // On touch screens the original child loses implicit capture when
+    // the gallery takes over. That bubbling event is not the end of a swipe.
+    if(e.type==='lostpointercapture' && (e.target!==gallery || !d.moving)) return;
     drag=null;
     if(!d.moving) return;
     stage.classList.remove('dragging');
-    const fast=performance.now()-d.time<310;
-    const advance= Math.abs(d.shift)>(fast ? .09 : .23) && e.type!=='pointercancel';
-    const to=advance ? Math.round(d.start)+Math.sign(d.shift) : Math.round(d.start);
-    settle(to);
+    const fast=e.timeStamp-d.time<310;
+    const advance=e.type==='pointerup' && Math.abs(d.shift)>(fast ? .09 : .23);
+    settle(Math.round(d.start)+(advance?Math.sign(d.shift):0),true);
   }
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>window.addEventListener(type,release));
-  stage.addEventListener('click',e=>{
+  gallery.addEventListener('click',e=>{
     if(suppressClick&&e.detail>0) {
       suppressClick=false; e.preventDefault(); e.stopPropagation(); return;
     }
+    if(!stage.contains(e.target)) return;
     if(e.target.closest('button')) return;
     const pane=e.target.closest('[data-side]');
     if(!pane) return;

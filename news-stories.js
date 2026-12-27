@@ -59,8 +59,50 @@ window.BAYANOVA_STORIES = [
   {
     id: "sorochyntsi",
     cover: "assets/news/sorochyntsi-2017.webp",
-    uk: { alt: "Юрій Буднік на сцені Сорочинського ярмарку перед глядачами" },
-    en: { alt: "Yurij Budnik on stage with the crowd at the Sorochyntsi Fair" }
+    uk: {
+      alt: "Юрій Буднік на сцені Сорочинського ярмарку перед глядачами",
+      title: "Сорочинський ярмарок",
+      subtitle: "Бесарабія на Головній сцені",
+      date: "22 серпня 2017 · 11:00",
+      place: "Великі Сорочинці, Полтавщина",
+      paragraphs: [
+        "Є особливий момент перед концертом, який залишається за межами глядацьких відеозаписів. Сцена ще належить звукорежисерам, інструменти звучать уривками, а перед тобою вже збираються сотні людей.",
+        "Саме такі миті люблю зберігати на фотографіях.",
+        "Цього разу разом із гуртом «Бесарабія» ми відкриваємо концертну програму Національного Сорочинського ярмарку.",
+        "У музиці Бессарабії є дивовижна властивість — її ритмічна пульсація здатна об'єднати абсолютно незнайомих людей задовго до того, як вони встигають розібрати слова пісні. А на такій великій сцені особливого задоволення додає можливість відчути, як одна музична фраза знаходить відгук у цілому людському морі.",
+        "Упродовж шести днів ярмарку на його сценах — народні колективи та відомі українські артисти, серед яких Тіна Кароль, Ірина Білик, Олег Винник та DZIDZIO.",
+        "А поки що — саундчек."
+      ],
+      closing: "І, судячи з того, що відбувається за моєю спиною, публіка вже готова.",
+      event: [
+        "Національний Сорочинський ярмарок",
+        "22–27 серпня 2017 року",
+        "Великі Сорочинці, Полтавська область",
+        "Офіційне відкриття — 22 серпня, 11:00."
+      ]
+    },
+    en: {
+      alt: "Yurij Budnik on stage with the crowd at the Sorochyntsi Fair",
+      title: "Sorochyntsi Fair",
+      subtitle: "Besarabia on the Main Stage",
+      date: "22 August 2017 · 11:00",
+      place: "Velyki Sorochyntsi, Poltava region",
+      paragraphs: [
+        "There’s a special moment before a concert that never makes it into the audience’s videos. The stage still belongs to the sound engineers, you hear snatches of music from the instruments, and hundreds of people are already gathering in front of you.",
+        "These are the moments I love to capture in photographs.",
+        "This time, the band Besarabia and I are opening the concert programme of the National Sorochyntsi Fair.",
+        "There’s something remarkable about the music of Bessarabia. Its rhythmic pulse can bring complete strangers together long before they can make out the words of a song. And on a stage this big, there’s a special joy in feeling a single musical phrase resonate through a whole sea of people.",
+        "Over the six days of the fair, folk ensembles and well-known Ukrainian artists, including Tina Karol, Iryna Bilyk, Oleh Vynnyk and DZIDZIO, will take to its stages.",
+        "For now, though, it’s time for soundcheck."
+      ],
+      closing: "And judging by what’s happening behind me, the crowd is ready to go.",
+      event: [
+        "National Sorochyntsi Fair",
+        "22–27 August 2017",
+        "Velyki Sorochyntsi, Poltava region",
+        "Official opening — 22 August, 11:00."
+      ]
+    }
   },
   {
     id: "folk",

@@ -95,7 +95,7 @@ footer.frame {background:var(--black);box-shadow:none}
 .sheet h2 {margin-bottom:1rem}
 .sheet h2 span {display:block;font-size:.49em;font-style:normal;line-height:1.1;margin-top:.25em;text-wrap:balance}
 .event-line,.credit {font:400 clamp(.87rem,calc(16 * var(--u)),1.15rem)/1.55 var(--sans);color:var(--brown);text-wrap:balance}
-.event-line {margin-bottom:1.9em}
+.event-line {white-space:pre-line;margin-bottom:1.9em}
 .performers {margin-top:1.8rem;border-top:1px solid #83523145;padding-top:1.45rem}
 .performers h3 {font-size:clamp(2rem,calc(44 * var(--u)),3.4rem);font-style:italic}
 .performers ul {padding-left:1.15em;margin:1em 0 1.4em;font:400 clamp(.94rem,calc(17 * var(--u)),1.25rem)/1.55 var(--sans)}
@@ -200,4 +200,26 @@ footer.frame {background:var(--black);box-shadow:none}
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   .journal-page *, .journal-page *:after {transition:none!important;animation:none!important}
+}
+
+/* Fair feature: keep the date and the location on separate lines. */
+.cover-text[data-story="sorochyntsi"] h2 {font-size:calc(43 * var(--unit));white-space:normal;text-wrap:balance}
+.cover-text[data-story="sorochyntsi"] .facts {flex-direction:column;gap:.45em}
+.cover-text[data-story="sorochyntsi"] .date {font-weight:600}
+.facts svg {flex:none}
+.event-info {border-top:1px solid #83523155;margin-top:1.6em;padding-top:1.35em;font:400 clamp(.94rem,calc(17 * var(--u)),1.22rem)/1.55 var(--sans)}
+.event-info strong {display:block;margin-bottom:.45em;color:var(--brown)}
+.sheet figure.stage-photo .poster {overflow:hidden;aspect-ratio:1/1}
+.stage-photo .poster img {height:100%;object-fit:cover;object-position:50% 0}
+@media(max-width:950px),(max-aspect-ratio:11/10) {
+  .cover-text {inset-inline:26.8%}
+  .cover-text[data-story="piaf"] .facts {white-space:nowrap;font-size:calc(12 * var(--m));gap:.5em}
+  .cover-text[data-story="piaf"] .facts div {gap:.22em}
+  .cover-text[data-story="sorochyntsi"] h2 {font-size:calc(27 * var(--m));line-height:.96}
+  .cover-text[data-story="sorochyntsi"] .subtitle {font-size:calc(14.6 * var(--m));margin-top:calc(5 * var(--m))}
+  .cover-text[data-story="sorochyntsi"] .facts {margin-top:calc(9 * var(--m));font-size:max(.68rem,calc(12 * var(--m)));gap:.35em}
+  .cover-text[data-story="sorochyntsi"] .place {text-wrap:balance;max-width:11em}
+  .cover-text[data-story="sorochyntsi"] .expand {margin-top:calc(11 * var(--m))}
+  .sheet h2 {overflow-wrap:anywhere}
+  .cover-text[data-story="sorochyntsi"] h2 {text-shadow:0 1px 5px #150b07}
 }

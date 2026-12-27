@@ -51,6 +51,7 @@
     photo.hidden=Boolean(text.title);
     photo.setAttribute('aria-label',local('Збільшити фото','Enlarge photo')+' — '+text.alt);
     copy.hidden=!text.title;
+    copy.dataset.story=stories[i].id;
     if(text.title) {
       for (const [selector,key] of [['h2','title'],['.subtitle','subtitle'],['.date','date'],['.place','place'],['.venue','venue']]) {
         const item=copy.querySelector(selector);
@@ -65,8 +66,12 @@
   }
   function renderArticle() {
     const entry=current(), text=entry[lang];
-    const date=new Intl.DateTimeFormat(local('uk-UA','en-GB'),{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(entry.published));
-    $('.sheet .eyebrow').textContent=local('Архів   ·   Допис від ','Archive   ·   Posted on ')+date;
+    const label=$('.sheet .eyebrow');
+    label.textContent=local('Архів','Archive');
+    if(entry.published) {
+      const date=new Intl.DateTimeFormat(local('uk-UA','en-GB'),{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(entry.published));
+      label.textContent+=local('   ·   Допис від ','   ·   Posted on ')+date;
+    }
     function node(tag,value) {
       const el=document.createElement(tag);
       el.textContent=value;
@@ -75,18 +80,31 @@
     const title=$('#article-title');
     title.textContent=text.articleTitle||text.title;
     if(text.subtitle) title.append(' ',node('span',text.subtitle));
-    $('.event-line').textContent=[text.date,[text.place,text.venue].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+    $('.event-line').textContent=[text.date,[text.place,text.venue].filter(Boolean).join(', ')].filter(Boolean).join(text.event?'\n':' · ');
     $('.prose').replaceChildren(...text.paragraphs.map(p=>node('p',p)));
+    if(text.closing) {
+      const ending=document.createElement('p');
+      ending.append(node('em',text.closing));
+      $('.prose').append(ending);
+    }
+    const info=$('.event-info');
+    info.hidden=!text.event?.length;
+    info.replaceChildren(...(text.event||[]).map((line,i)=>node(i?'p':'strong',line)));
     $('.performers').hidden=!text.cast?.length;
     $('#cast-heading').textContent=text.castTitle||'';
     $('.performers ul').replaceChildren(...(text.cast||[]).map(name=>node('li',name)));
     $('.credit').textContent=text.credit||'';
-    $('.poster img').src=entry.poster;
-    $('.poster img').alt=text.posterAlt;
-    $('.poster').setAttribute('aria-label',local('Збільшити афішу','Enlarge poster'));
+    const illustration=$('.poster img');
+    illustration.src=entry.poster||entry.cover;
+    illustration.alt=text.posterAlt||text.alt;
+    illustration.height=entry.poster ? 1280 : 1536;
+    illustration.width=entry.poster ? 910 : 1024;
+    posterFigure.classList.toggle('stage-photo',!entry.poster);
+    $('.poster').setAttribute('aria-label',entry.poster ? local('Збільшити афішу','Enlarge poster') : local('Збільшити фото','Enlarge photo'));
     const source=$('.article-actions a');
     source.hidden=!entry.source;
     if(entry.source) source.href=entry.source;
+    else source.removeAttribute('href');
   }
   // Scroll with the insert as it grows. A single scrollIntoView call would
   // stop at the old bottom edge before the article has gained any height.
@@ -149,7 +167,10 @@
     zoom.setAttribute('aria-label',local('Збільшити','Zoom in'));
     viewer.showModal();
   }
-  $('.poster').onclick=()=>showImage(current().poster,current()[lang].posterAlt);
+  $('.poster').onclick=()=>{
+    const entry=current(), text=entry[lang];
+    showImage(entry.poster||entry.cover,text.posterAlt||text.alt);
+  };
   photo.onclick=()=>showImage(current().cover,current()[lang].alt);
   viewer.querySelector('.close').onclick=()=>viewer.close();
   viewer.onclose=()=>zoom.setAttribute('aria-pressed','false');
@@ -304,6 +325,12 @@
     if(side) step(Math.sign(side));
     else if(!current()[lang].title) photo.click();
   },true);
+  const requested=new URLSearchParams(location.search).get('story');
+  const initial=stories.findIndex(entry=>entry.id===requested);
+  if(initial>0) {
+    position=target=initial;
+    draw(initial);
+  }
   let saved;
   try {saved=localStorage.getItem('selectedLang')} catch {}
   language(saved);

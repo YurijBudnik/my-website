@@ -6,7 +6,7 @@ function createBellows(svg, stories) {
   const surfaces = svg.querySelector('#surfaces');
   const trim = svg.querySelector('#ribs');
   const compact = matchMedia('(max-width:950px), (max-aspect-ratio:11/10)');
-  const center = 718.5, floor = 834, trimScale = .84;
+  const center = 718.5, floor = 834;
   const clamp = t => Math.max(0, Math.min(1, t));
   const mix = (a,b,t) => a+(b-a)*t;
   const mod = n => (n % stories.length + stories.length) % stories.length;
@@ -26,7 +26,7 @@ function createBellows(svg, stories) {
     valleys: [[0,16], [397.5,193], [715.5,221], [916,261]]
   };
   const phone = {
-    ridges: [[238,16,210], [354,111,326], [514,157,462]],
+    ridges: [[238,16,194], [354,111,270], [514,157,394]],
     valleys: [[0,16], [266,151], [398,200], [536,232]]
   };
   let profile;
@@ -173,6 +173,7 @@ function createBellows(svg, stories) {
     return function drawRib(q) {
       const p=ridge(q);
       const f=clamp(Math.abs(q)-.5);
+      const trimScale=profile===phone ? .60 : .84;
       const s=trimScale*(1-.16*f);
       const h=(floor-p.y)/818;
       const lean=(p.base-p.x)/(floor-p.y);

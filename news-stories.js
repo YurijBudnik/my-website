@@ -3,6 +3,7 @@
 window.BAYANOVA_STORIES = [
   {
     id: "piaf",
+    concert: {day:"2018-04-22", zone:"Europe/Kyiv"},
     cover: "assets/news/hymne-cover.webp",
     poster: "assets/news/hymne-poster.webp",
     published: "2018-04-21",
@@ -58,6 +59,7 @@ window.BAYANOVA_STORIES = [
   },
   {
     id: "sorochyntsi",
+    concert: {day:"2017-08-22", zone:"Europe/Kyiv"},
     cover: "assets/news/sorochyntsi-2017.webp",
     uk: {
       alt: "Юрій Буднік на сцені Сорочинського ярмарку перед глядачами",
@@ -110,4 +112,14 @@ window.BAYANOVA_STORIES = [
     uk: { alt: "Юрій Буднік у святковому народному вбранні з баяном" },
     en: { alt: "Yurij Budnik in festive folk costume with his bayan" }
   }
+];
+
+// Standalone concerts. When adding a story, move its concert metadata to the story.
+window.BAYANOVA_CONCERTS = [
+  {concert:{day:"2026-12-31",zone:"Europe/Kyiv"},
+   uk:{title:"Новорічний виступ гурту «Бесарабія»",place:"Одеса",venue:"Ресторан «Зодіак»"},
+   en:{title:"New Year’s Eve with Besarabia",place:"Odesa",venue:"Zodiak Restaurant"}},
+  {concert:{day:"2027-03-25",zone:"Europe/Warsaw"},
+   uk:{title:"Сольна програма BayaNova",place:"Краків, Польща",venue:"Філармонія"},
+   en:{title:"BayaNova Solo Programme",place:"Kraków, Poland",venue:"Kraków Philharmonic"}}
 ];

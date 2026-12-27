@@ -334,4 +334,5 @@
   let saved;
   try {saved=localStorage.getItem('selectedLang')} catch {}
   language(saved);
+  if(initial>=0 && stories[initial][lang].title && location.hash==="#article") article(true);
 })();

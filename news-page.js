@@ -113,10 +113,12 @@
       reveal.unobserve(posterFigure);
     }
   });
+  const topLink=$('.news-top'), footerRow=topLink.parentElement;
   function article(open,scroll=true) {
     if (open===expanded) return;
     if (open) renderArticle();
     expanded=open;
+    (open ? $('.article-meta') : footerRow).append(topLink);
     if(reveal) {
       reveal.unobserve(posterFigure);
       posterFigure.classList.remove('in-view');
@@ -170,13 +172,23 @@
     cancelAnimationFrame(frame);
     target=to;
     const from=position, delta=to-from;
-    if (reduce.matches || Math.abs(delta)<.001) { paint(to); frame=0; return; }
-    const duration=released ? 180+Math.abs(delta)*275 : Math.min(840,320+Math.abs(delta)*440);
-    const start=performance.now();
+    stage.style.opacity='';
+    if (Math.abs(delta)<.001) { paint(to); frame=0; return; }
+    const fade=reduce.matches;
+    const duration=fade ? 360 : released ? 380+Math.abs(delta)*350 : Math.min(900,340+Math.abs(delta)*460);
+    // Slow frames should not consume the entire turn in one paint.
+    let elapsed=0, previous;
     function tick(now) {
-      const t=Math.min(1,Math.max(0,(now-start)/duration));
-      const u=released ? 1-(1-t)**3 : t*t*(3-2*t);
-      paint(from+delta*u);
+      elapsed+=previous===undefined ? 0 : Math.min(42,Math.max(0,now-previous));
+      previous=now;
+      const t=Math.min(1,elapsed/duration);
+      if(fade) {
+        stage.style.opacity=t===1 ? '' : String(Math.abs(1-2*t));
+        if(t>=.5 && position!==to) paint(to);
+      } else {
+        const u=released ? t*(2-t) : t*t*(3-2*t);
+        paint(from+delta*u);
+      }
       frame=t<1 ? requestAnimationFrame(tick) : 0;
     }
     frame=requestAnimationFrame(tick);
@@ -219,6 +231,16 @@
   // Follow horizontal movement at the display refresh rate. Keep the
   // browser in charge of vertical panning and two-finger zoom.
   let suppressClick=false;
+  function follow(d,now) {
+    frame=0;
+    if(drag!==d) return;
+    const dt=Math.min(42,Math.max(1,now-d.last));
+    d.last=now;
+    const gap=d.start+d.shift-position;
+    if(Math.abs(gap)<.001) {paint(d.start+d.shift);return}
+    paint(position+gap*(1-Math.exp(-dt/62)));
+    frame=requestAnimationFrame(t=>follow(d,t));
+  }
   gallery.addEventListener('pointerdown',e=>{
     if (!e.isPrimary || e.button!==0 || drag) return;
     suppressClick=false;
@@ -240,13 +262,14 @@
       d.moving=true;
       suppressClick=true;
       d.start=position;
-      d.width=Math.min(gallery.clientWidth*.62,stage.clientWidth*.314);
+      stage.style.opacity='';
+      d.last=performance.now();
+      d.touch=e.pointerType!=='mouse';
+      d.width=gallery.clientWidth*(d.touch ? .76 : .53);
     }
-    d.shift=Math.max(-1,Math.min(1,-dx/d.width));
-    if(!reduce.matches && !frame) frame=requestAnimationFrame(()=>{
-      frame=0;
-      if(drag===d) paint(d.start+d.shift);
-    });
+    const limit=d.touch ? .8 : 1;
+    d.shift=Math.max(-limit,Math.min(limit,-dx/d.width));
+    if(!reduce.matches && !frame) frame=requestAnimationFrame(t=>follow(d,t));
   });
   function release(e) {
     const d=drag;

@@ -93,6 +93,8 @@ footer.frame {background:var(--black);box-shadow:none}
 .sheet-inner {min-height:0;overflow:hidden}
 .sheet article {display:grid;align-content:center;grid-template-columns:1.23fr 1fr;grid-template-rows:1fr auto;column-gap:8%;padding:calc(92 * var(--u)) var(--inset)}
 .article-copy {align-self:center;padding-block:1.4rem}
+.article-meta {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.article-meta .news-top {position:static;flex:none;color:var(--brown);border-color:#83523180}
 .sheet .eyebrow {color:var(--brown);font-size:max(.79rem,calc(13 * var(--u)));letter-spacing:.135em}
 .sheet h2 {font-style:italic;font-size:calc(90 * var(--u));margin:calc(25 * var(--u)) 0 calc(42 * var(--u));outline:none}
 .prose {font-size:max(1.28rem,calc(26 * var(--u)));line-height:1.37;letter-spacing:-.01em;text-wrap:pretty}
@@ -150,9 +152,10 @@ footer.frame {background:var(--black);box-shadow:none}
   .showcase {--unit:calc(.735 * var(--m));padding:calc(88 * var(--m)) 0 calc(36 * var(--m))}
   .showcase:before {inset:0 auto auto 50%;width:184%;height:100%;transform:translateX(-50%);background:radial-gradient(ellipse closest-side at 50% 53%,#593d26a6,#3b2a1e86 52%,#18120e63 82%,transparent)}
   #heading {position:relative;inset:auto;font-size:calc(70 * var(--m));text-align:center;margin-bottom:calc(31 * var(--m))}
-  .instrument {width:calc(960 * var(--unit));margin-left:calc(50% - 480 * var(--unit))}
-  .cover-text {inset-inline:32.45% 32.65%;padding-bottom:calc(23 * var(--m))}
-  .cover-text h2 {font-size:calc(38 * var(--m))}
+  .instrument {width:100%;margin:0 auto}
+  #folds {aspect-ratio:850/834}
+  .cover-text {inset-inline:20.7%;padding-bottom:calc(23 * var(--m))}
+  .cover-text h2 {font-size:calc(36 * var(--m))}
   .subtitle {text-wrap:balance}
   .subtitle {font-size:max(.96rem,calc(17.8 * var(--m)))}
   .facts {margin-top:calc(15 * var(--m));font-size:max(.77rem,calc(13.5 * var(--m)));gap:.86em}
@@ -161,7 +164,7 @@ footer.frame {background:var(--black);box-shadow:none}
   .pager {display:flex;align-items:center;justify-content:space-between;padding:0 calc(46 * var(--m));margin-top:calc(34 * var(--m))}
   .step,.counter {position:static;transform:none}
   .step {width:max(44px,calc(45 * var(--m)))}
-  .photo-open {inset-inline:33%}
+  .photo-open {inset-inline:21%}
   .counter {font-size:max(.8rem,calc(14 * var(--m)));gap:calc(13 * var(--m));width:51%}
   .meter i {height:2px}
   .rule {width:calc(354 * var(--m))}
@@ -174,7 +177,8 @@ footer.frame {background:var(--black);box-shadow:none}
   .foot-wrap nav {grid-column:1 / -1;gap:5px;font-size:max(.75rem,calc(13 * var(--m)));letter-spacing:-.016em;flex-wrap:wrap;white-space:normal}
   .foot-wrap nav a:nth-child(-n+2) {display:none}
   .sheet {overflow-anchor:none;border-radius:calc(26 * var(--m)) calc(26 * var(--m)) 0 0}
-  .sheet article {display:block;padding:calc(46 * var(--m)) var(--inset)}
+  .sheet article {display:block;padding:calc(26 * var(--m)) var(--inset) calc(46 * var(--m))}
+  .article-meta .eyebrow {line-height:1.55;text-wrap:balance}
   .article-copy {padding:0}
   .sheet h2 {font-size:calc(55 * var(--m));margin:calc(20 * var(--m)) 0}
   .prose {font-size:max(1.2rem,calc(21 * var(--m)))}

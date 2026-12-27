@@ -26,8 +26,8 @@ function createBellows(svg, stories) {
     valleys: [[0,16], [397.5,193], [715.5,221], [916,261]]
   };
   const phone = {
-    ridges: [[282,16,250], [439,111,411], [651,157,599]],
-    valleys: [[0,16], [319,151], [535,200], [718,232]]
+    ridges: [[282,16,250], [361,111,332], [476,157,443]],
+    valleys: [[0,16], [308,151], [405,200], [520,232]]
   };
   let profile;
   function point(points, position, offset) {
@@ -65,8 +65,11 @@ function createBellows(svg, stories) {
   // space. CSS transforms keep the full resolution originals on the compositor.
   const photos = svg.parentElement.querySelector('.photos');
   function fit() {
-    const width=svg.getBoundingClientRect().width;
-    photos.style.transform='scale('+width/1440+')';
+    // Frame the entire phone fan, including both dark half-panels.
+    const width=compact.matches ? 850 : 1440;
+    const left=compact.matches ? center-width/2 : 0;
+    set(svg,'viewBox',left+' 0 '+width+' 834');
+    photos.style.transform='scale('+svg.getBoundingClientRect().width/width+') translateX('+(-left)+'px)';
   }
   fit();
   new ResizeObserver(fit).observe(svg);
@@ -203,7 +206,7 @@ function createBellows(svg, stories) {
     }
     for(let j=0;j<6;j++) ribs[j](j-2.5-(value-i));
   }
-  compact.addEventListener('change',()=>draw(position));
+  compact.addEventListener('change',()=>{fit();draw(position)});
   draw(0);
   return draw;
 }

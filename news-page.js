@@ -113,12 +113,19 @@
       reveal.unobserve(posterFigure);
     }
   });
-  const topLink=$('.news-top'), footerRow=topLink.parentElement;
+  // Match the home page's fixed button, even on short news pages.
+  const backTop=$('.back-top');
+  function updateBackTop() {
+    backTop.classList.toggle('shown',window.scrollY>=Math.min(120,window.innerHeight*.15));
+  }
+  window.addEventListener('scroll',updateBackTop,{passive:true});
+  window.addEventListener('resize',updateBackTop);
+  window.addEventListener('pageshow',updateBackTop);
+  updateBackTop();
   function article(open,scroll=true) {
     if (open===expanded) return;
     if (open) renderArticle();
     expanded=open;
-    (open ? $('.article-meta') : footerRow).append(topLink);
     if(reveal) {
       reveal.unobserve(posterFigure);
       posterFigure.classList.remove('in-view');

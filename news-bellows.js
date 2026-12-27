@@ -26,8 +26,8 @@ function createBellows(svg, stories) {
     valleys: [[0,16], [397.5,193], [715.5,221], [916,261]]
   };
   const phone = {
-    ridges: [[282,16,250], [361,111,332], [476,157,443]],
-    valleys: [[0,16], [308,151], [405,200], [520,232]]
+    ridges: [[238,16,210], [354,111,326], [514,157,462]],
+    valleys: [[0,16], [266,151], [398,200], [536,232]]
   };
   let profile;
   function point(points, position, offset) {
@@ -94,7 +94,9 @@ function createBellows(svg, stories) {
       const h=seam.depth;
       const a=edge.x*(1+g)-seam.x, b=seam.base*(1+h)-seam.x;
       const d=g*floor, e=floor*(1+h)-seam.y;
-      const u=dir/512, v=1/1536, origin=-dir;
+      // The narrower mobile frame uses a constant symmetric crop.
+      const halfWidth=profile===phone ? 432 : 512;
+      const u=dir/halfWidth, v=1/1536, origin=-512*u;
       const matrix=[
         a*u, d*u, 0, g*u,
         b*v, e*v, 0, h*v,

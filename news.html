@@ -11,10 +11,10 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/news/hymne-cover.webp" fetchpriority="high">
   <link rel="stylesheet" href="homepage.css">
-  <link rel="stylesheet" href="news-bellows.css?v=3">
+  <link rel="stylesheet" href="news-bellows.css?v=4">
   <script src="news-stories.js?v=2" defer></script>
-  <script src="news-bellows.js?v=3" defer></script>
-  <script src="news-page.js?v=3" defer></script>
+  <script src="news-bellows.js?v=4" defer></script>
+  <script src="news-page.js?v=4" defer></script>
 </head>
 <body id="top" class="journal-page">
   <a class="skip" href="#news" data-en="Skip to news">До новин</a>
@@ -160,7 +160,7 @@
       <div class="sheet-inner">
         <article class="frame" aria-labelledby="article-title">
           <div class="article-copy">
-            <div class="article-meta"><p class="eyebrow"></p></div>
+            <p class="eyebrow"></p>
             <h2 id="article-title" tabindex="-1"></h2>
             <p class="event-line"></p>
             <div class="prose"></div>
@@ -186,9 +186,6 @@
     <section id="collaboration" aria-labelledby="contact-title" class="frame collaboration">
       <h2 id="contact-title" data-en="Concerts &amp; collaborations">Концерти й співпраця</h2>
       <a href="contact.html" class="pill gold" data-en="Get in touch">Зв’язатися</a>
-  <a class="news-top" href="#top" aria-label="Повернутися нагору" data-label="Back to top">
-    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
-  </a>
     </section>
   </main>
   <footer class="frame">
@@ -209,6 +206,9 @@
       </div>
     </div>
   </footer>
+  <a class="back-top" href="#top" aria-label="Повернутися нагору" data-label="Back to top">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+  </a>
   <dialog id="viewer" aria-label="Перегляд зображення" data-label="Image viewer">
     <button class="close" type="button" aria-label="Закрити" data-label="Close"></button>
     <button class="zoom" type="button" aria-pressed="false"><img alt=""></button>

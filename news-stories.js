@@ -130,7 +130,33 @@ const calendar = [
 ];
 
 // Additional publications go here. Never ship unapproved source materials.
-const additions = [];
+const additions = [
+  {
+    "id": "rizdvo-v-odesi-2026",
+    "type": "organizer",
+    "status": "published",
+    "replaces": "folk",
+    "eventId": "rizdvo-v-odesi-2026",
+    "cover": "assets/news/folk-bayan.webp",
+    "poster": "assets/news/rizdvo-v-odesi-2026.webp",
+    "published": "2026-12-15",
+    "source": "https://www.instagram.com/p/Dg9nj68MqZC/",
+    "platform": "Instagram",
+    "handle": "@kumanets_odesa",
+    "originalLang": "uk",
+    "original": "На Різдво в @kumanets_odesa пануватиме справжня святкова атмосфера, сповнена традицій, затишку та тепла ✨\n\n🎄25 грудня — святкуємо Різдво Христове. Протягом усього дня ми також пригощаємо вас кутею та калачами, щоб свято було по-справжньому затишним і смачним 🌟\n\nА святковий настрій створюватиме гурт «Бесарабія» 🎤\n\n🕘 Початок: 19:00\n📞 Бронювання столиків обов’язкове і лише за номером телефону 048 770 67 67, в інстаграмі столики не бронюємо\n\nПроведіть ці світлі святкові дні в теплій атмосфері Куманця. Чекаємо в гості!",
+    "uk": {
+      "alt": "Юрій Буднік у святковому народному вбранні з баяном",
+      "posterAlt": "Афіша різдвяного виступу гурту «Бесарабія» в ресторані «Куманець»",
+      "author": "Ресторан «Куманець»"
+    },
+    "en": {
+      "alt": "Yurij Budnik in festive folk costume with his bayan",
+      "posterAlt": "Christmas concert poster for Besarabia at Kumanets Restaurant",
+      "author": "Kumanets Restaurant"
+    }
+  }
+];
 function resolve(record) {
   const event=calendar.find(item=>item.id && item.id===record.eventId);
   if(!event) return record.eventId ? null : record;

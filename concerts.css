@@ -50,3 +50,7 @@ article h3{padding-top:26px;font-size:clamp(22px,6vw,32px)}
 .actions .buy{width:100%;min-height:44px}
 .actions:empty{display:none}
 }
+/* One real link for the whole row, with ticket controls above it. */
+#dates article{position:relative}
+.actions a:not(.buy)::after{content:"";position:absolute;inset:0}
+.actions .buy{position:relative;z-index:1}

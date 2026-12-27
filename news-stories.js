@@ -1,8 +1,9 @@
-// Display order follows this list. A cover without a story opens as a photo.
-// Store each language alongside the pictures so a post needs no layout changes.
-window.BAYANOVA_STORIES = [
+// Shared archive. See NEWS-CONTENT.md for the record format.
+(() => {
+const records = [
   {
     id: "piaf",
+    type:"author", status:"published", platform:"Facebook", posterWidth:910, posterHeight:1280,
     concert: {day:"2018-04-22", zone:"Europe/Kyiv"},
     cover: "assets/news/hymne-cover.webp",
     poster: "assets/news/hymne-poster.webp",
@@ -59,6 +60,7 @@ window.BAYANOVA_STORIES = [
   },
   {
     id: "sorochyntsi",
+    type:"author", status:"published", image:"assets/news/sorochyntsi-2017.webp", squareCrop:true,
     concert: {day:"2017-08-22", zone:"Europe/Kyiv"},
     cover: "assets/news/sorochyntsi-2017.webp",
     uk: {
@@ -108,18 +110,59 @@ window.BAYANOVA_STORIES = [
   },
   {
     id: "folk",
+    photoOnly:true,
     cover: "assets/news/folk-bayan.webp",
     uk: { alt: "Юрій Буднік у святковому народному вбранні з баяном" },
     en: { alt: "Yurij Budnik in festive folk costume with his bayan" }
   }
 ];
 
-// Standalone concerts. When adding a story, move its concert metadata to the story.
-window.BAYANOVA_CONCERTS = [
-  {concert:{day:"2026-12-31",zone:"Europe/Kyiv"},
+const calendar = [
+  {id:"rizdvo-v-odesi-2026",concert:{day:"2026-12-25",time:"19:00",zone:"Europe/Kyiv"},
+   uk:{title:"Різдво в Одесі",subtitle:"Святковий вечір із гуртом «Бесарабія»",place:"Одеса",venue:"Ресторан «Куманець»"},
+   en:{title:"Christmas in Odesa",subtitle:"A festive evening with Besarabia",place:"Odesa",venue:"Kumanets Restaurant"}},
+  {id:"zodiak-2026",concert:{day:"2026-12-31",zone:"Europe/Kyiv"},
    uk:{title:"Новорічний виступ гурту «Бесарабія»",place:"Одеса",venue:"Ресторан «Зодіак»"},
    en:{title:"New Year’s Eve with Besarabia",place:"Odesa",venue:"Zodiak Restaurant"}},
-  {concert:{day:"2027-03-25",zone:"Europe/Warsaw"},
+  {id:"krakow-2027",concert:{day:"2027-03-25",zone:"Europe/Warsaw"},
    uk:{title:"Сольна програма BayaNova",place:"Краків, Польща",venue:"Філармонія"},
    en:{title:"BayaNova Solo Programme",place:"Kraków, Poland",venue:"Kraków Philharmonic"}}
 ];
+
+// Additional publications go here. Never ship unapproved source materials.
+const additions = [];
+function resolve(record) {
+  const event=calendar.find(item=>item.id && item.id===record.eventId);
+  if(!event) return record.eventId ? null : record;
+  const {day,time}=event.concert;
+  function localized(lang) {
+    const date=new Intl.DateTimeFormat(lang==='uk'?'uk-UA':'en-GB',{
+      day:'numeric',month:'long',year:'numeric',timeZone:'UTC'
+    }).formatToParts(new Date(day)).filter(p=>['day','month','year'].includes(p.type)).map(p=>p.value).join(' ');
+    return {...event[lang], date:[date,time].filter(Boolean).join(' · '), ...record[lang]};
+  }
+  return {...record,concert:event.concert,uk:localized('uk'),en:localized('en')};
+}
+function localFile(path) {
+  return typeof path==='string' && /^assets\/[a-z0-9_./-]+$/i.test(path) && !path.includes('..');
+}
+function ready(item) {
+  if(!item || !item.id || !localFile(item.cover) || item.status==='draft') return false;
+  if([item.image,item.poster].some(path=>path && !localFile(path))) return false;
+  if(item.media?.some(asset=>!localFile(asset.src) || (asset.poster && !localFile(asset.poster)))) return false;
+  if(item.source && !/^https:\/\//i.test(item.source)) return false;
+  if(item.published && !Number.isFinite(Date.parse(item.published))) return false;
+  if(item.photoOnly) return true;
+  if(item.status!=='published' || !item.uk?.title) return false;
+  if(item.type==='organizer') return !!(item.original?.trim() && item.poster && item.uk.author && item.published && item.source);
+  return ['press','author'].includes(item.type) && !!(item.uk.paragraphs?.length || item.media?.length || item.image || item.poster);
+}
+const active=[...records,...additions].map(resolve).filter(ready);
+const replaced=new Set(active.map(item=>item.replaces).filter(Boolean));
+const linked=new Set(active.map(item=>item.eventId).filter(Boolean));
+const dateKey=item=>item.published || item.concert?.day || '';
+window.BAYANOVA_STORIES=active.filter(item=>!replaced.has(item.id))
+  .map(item=>({...item,en:item.en?.title || item.photoOnly ? item.en : item.uk}))
+  .sort((a,b)=>dateKey(b).localeCompare(dateKey(a)));
+window.BAYANOVA_CONCERTS=calendar.filter(item=>!linked.has(item.id));
+})();

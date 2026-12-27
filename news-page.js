@@ -49,7 +49,7 @@
       gallery.focus({preventScroll:true});
     }
     photo.hidden=Boolean(text.title);
-    photo.setAttribute('aria-label',local('Збільшити фото','Enlarge photo')+' — '+text.alt);
+    photo.setAttribute('aria-label',local('Збільшити фото','Enlarge photo')+' — '+(text.alt||text.title));
     copy.hidden=!text.title;
     copy.dataset.story=stories[i].id;
     if(text.title) {
@@ -58,53 +58,117 @@
         item.textContent=text[key]||'';
         (key==='date'||key==='place'?item.parentElement:item).hidden=!text[key];
       }
+      copy.querySelector('.facts').hidden=!(text.date||text.place);
+      if(stories[i].eventId && text.venue && text.place){
+        copy.querySelector('.place').textContent=[text.place,text.venue].filter(Boolean).join(' · ');
+        copy.querySelector('.venue').hidden=true;
+      }
       toggleLabel();
     }
     $('.current').textContent=digits(i+1);
     $('.meter i').style.left=100*i/count+'%';
     $('.spoken').textContent=(i+1)+local(' з ',' of ')+count+'. '+(text.title||text.alt);
   }
+  function node(tag,value='') {
+    const el=document.createElement(tag);
+    el.textContent=value;
+    return el;
+  }
+  function addMedia(container,assets) {
+    for(const asset of assets||[]) {
+      const label=asset[lang]||asset.uk||'';
+      if(asset.kind==='image') {
+        const button=node('button'), img=node('img');
+        img.src=asset.src; img.alt=label; img.loading='lazy';
+        button.className='archive-image';
+        button.setAttribute('aria-label',local('Збільшити фото','Enlarge photo')+' '+label);
+        button.onclick=()=>showImage(asset.src,label);
+        button.append(img);
+        container.append(button);
+      } else if(asset.kind==='video') {
+        const video=node('video');
+        video.controls=true; video.playsInline=true; video.preload='metadata';
+        video.src=asset.src;
+        if(asset.poster) video.poster=asset.poster;
+        if(label) video.setAttribute('aria-label',label);
+        container.append(video);
+      } else if(asset.kind==='file') {
+        const link=node('a',label||local('Завантажити матеріал','Download file'));
+        link.href=asset.src; link.download='';
+        container.append(link);
+      }
+    }
+  }
   function renderArticle() {
-    const entry=current(), text=entry[lang];
+    const entry=current(), text=entry[lang], organizer=entry.type==='organizer';
+    const date=entry.published ? new Intl.DateTimeFormat(local('uk-UA','en-GB'),{
+      year:'numeric',month:'long',day:'numeric',timeZone:'UTC'
+    }).format(new Date(entry.published)) : '';
     const label=$('.sheet .eyebrow');
-    label.textContent=local('Архів','Archive');
-    if(entry.published) {
-      const date=new Intl.DateTimeFormat(local('uk-UA','en-GB'),{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(entry.published));
-      label.textContent+=local('   ·   Допис від ','   ·   Posted on ')+date;
-    }
-    function node(tag,value) {
-      const el=document.createElement(tag);
-      el.textContent=value;
-      return el;
-    }
+    label.textContent=entry.type==='press' ?
+      [text.publication,text.author,date].filter(Boolean).join(' · ') :
+      local('Архів','Archive')+(date?local('   ·   Допис від ','   ·   Posted on ')+date:'');
+    label.hidden=organizer||!label.textContent;
     const title=$('#article-title');
     title.textContent=text.articleTitle||text.title;
     if(text.subtitle) title.append(' ',node('span',text.subtitle));
-    $('.event-line').textContent=[text.date,[text.place,text.venue].filter(Boolean).join(', ')].filter(Boolean).join(text.event?'\n':' · ');
-    $('.prose').replaceChildren(...text.paragraphs.map(p=>node('p',p)));
-    if(text.closing) {
-      const ending=document.createElement('p');
-      ending.append(node('em',text.closing));
-      $('.prose').append(ending);
+    const line=$('.event-line');
+    line.textContent=[text.date,[text.place,text.venue].filter(Boolean).join(organizer?' · ':', ')].filter(Boolean).join(text.event?'\n':' · ');
+    line.hidden=!line.textContent;
+    const prose=$('.prose');
+    prose.replaceChildren();
+    const artwork=entry.poster||entry.image;
+    const article=sheet.querySelector('article');
+    article.classList.toggle('single',organizer||!artwork);
+    article.classList.toggle('quotation',organizer);
+    posterFigure.hidden=!artwork;
+    posterFigure.classList.toggle('stage-photo',!!entry.squareCrop);
+    posterFigure.querySelector('figcaption')?.remove();
+    if(artwork) {
+      const img=posterFigure.querySelector('img');
+      img.src=artwork;
+      img.alt=text.posterAlt||text.imageAlt||text.alt||text.title;
+      for(const dim of ['width','height']){
+        const value=entry[dim==='width'?'posterWidth':'posterHeight'];
+        if(value) img.setAttribute(dim,value);
+        else img.removeAttribute(dim);
+      }
+      posterFigure.querySelector('button').setAttribute('aria-label',entry.poster ? local('Збільшити афішу','Enlarge poster') : local('Збільшити фото','Enlarge photo'));
     }
+    if(organizer) {
+      line.after(posterFigure);
+      posterFigure.append(node('figcaption',local('З публікації організатора','From the organiser’s post')));
+      const quote=node('blockquote',entry.original);
+      quote.lang=entry.originalLang||'uk';
+      prose.append(quote,node('strong',text.author),node('time',date));
+      prose.querySelector('time').dateTime=entry.published;
+    } else {
+      $('.article-copy').after(posterFigure);
+      for(const p of text.paragraphs||[]) prose.append(node('p',p));
+      if(text.closing) {
+        const ending=node('p');
+        ending.append(node('em',text.closing));
+        prose.append(ending);
+      }
+    }
+    addMedia(prose,entry.media);
+    prose.hidden=!prose.childElementCount;
     const info=$('.event-info');
     info.hidden=!text.event?.length;
     info.replaceChildren(...(text.event||[]).map((line,i)=>node(i?'p':'strong',line)));
     $('.performers').hidden=!text.cast?.length;
     $('#cast-heading').textContent=text.castTitle||'';
+    $('#cast-heading').hidden=!text.castTitle;
     $('.performers ul').replaceChildren(...(text.cast||[]).map(name=>node('li',name)));
     $('.credit').textContent=text.credit||'';
-    const illustration=$('.poster img');
-    illustration.src=entry.poster||entry.cover;
-    illustration.alt=text.posterAlt||text.alt;
-    illustration.height=entry.poster ? 1280 : 1536;
-    illustration.width=entry.poster ? 910 : 1024;
-    posterFigure.classList.toggle('stage-photo',!entry.poster);
-    $('.poster').setAttribute('aria-label',entry.poster ? local('Збільшити афішу','Enlarge poster') : local('Збільшити фото','Enlarge photo'));
+    $('.credit').hidden=!text.credit;
     const source=$('.article-actions a');
     source.hidden=!entry.source;
-    if(entry.source) source.href=entry.source;
-    else source.removeAttribute('href');
+    if(entry.source) {
+      source.href=entry.source;
+      source.textContent=text.sourceLabel || (entry.platform==='Facebook' ? local('Допис у Facebook','Post on Facebook') :
+        local('Переглянути оригінал','View original')+(entry.platform?local(' в ',' on ')+entry.platform:'')+' ↗');
+    } else source.removeAttribute('href');
   }
   // Scroll with the insert as it grows. A single scrollIntoView call would
   // stop at the old bottom edge before the article has gained any height.
@@ -143,6 +207,7 @@
   function article(open,scroll=true) {
     if (open===expanded) return;
     if (open) renderArticle();
+    if(!open) sheet.querySelectorAll('video').forEach(video=>video.pause());
     expanded=open;
     if(reveal) {
       reveal.unobserve(posterFigure);
@@ -168,8 +233,8 @@
     viewer.showModal();
   }
   $('.poster').onclick=()=>{
-    const entry=current(), text=entry[lang];
-    showImage(entry.poster||entry.cover,text.posterAlt||text.alt);
+    const img=posterFigure.querySelector('img');
+    showImage(img.src,img.alt);
   };
   photo.onclick=()=>showImage(current().cover,current()[lang].alt);
   viewer.querySelector('.close').onclick=()=>viewer.close();

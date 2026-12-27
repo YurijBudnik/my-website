@@ -45,8 +45,8 @@ function language(code){
     row.querySelector('b').textContent=num;
     row.querySelector('span').textContent=month+' '+year;
     row.querySelector('h3').textContent=data.title;
-    row.querySelector('p').textContent=[data.place,data.venue].filter(Boolean).join(' · ');
-    if(item.id){
+    row.querySelector('p').textContent=[data.place,data.venue,item.concert.time].filter(Boolean).join(' · ');
+    if(item.id && item.type){
       const link=document.createElement('a');
       link.href='news.html?story='+encodeURIComponent(item.id)+'#article';
       link.textContent=en?'About the event ↗':'Про подію ↗';

@@ -223,3 +223,32 @@ footer.frame {background:var(--black);box-shadow:none}
   .sheet h2 {overflow-wrap:anywhere}
   .cover-text[data-story="sorochyntsi"] h2 {text-shadow:0 1px 5px #150b07}
 }
+
+/* The existing folded photo and its overlay remain shared across stories. */
+.cover-text:not([data-story="piaf"]):not([data-story="sorochyntsi"]) h2 {
+  white-space:normal;text-wrap:balance;overflow-wrap:anywhere;font-size:calc(48 * var(--unit))
+}
+.cover-text:not([data-story="piaf"]):not([data-story="sorochyntsi"]) .facts {flex-direction:column;gap:.45em;text-wrap:balance}
+.cover-text:not([data-story="piaf"]) .date {font-weight:600}
+.sheet article.single {display:block;max-width:calc(49rem + 2 * var(--inset))}
+.single .article-copy {padding-block:0}
+.quotation .article-copy figure {margin:0 auto 2rem;width:min(100%,28rem)}
+.quotation .poster {width:100%}
+.quotation .poster img,.archive-image img {height:auto;object-fit:contain}
+.quotation figcaption,.quotation time {display:block;font:400 .9rem/1.55 var(--sans);color:var(--brown)}
+.quotation figcaption {margin-top:.85rem;text-align:center}
+.quotation blockquote {white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #b98a50a6;padding-left:clamp(1rem,3vw,2rem);margin:0 0 1.3em}
+.quotation time {margin-top:.3em}
+.prose :is(video,.archive-image) {display:block;width:100%;margin:1em auto}
+.prose video {max-height:75vh}
+.archive-image {cursor:zoom-in}
+.prose a[download] {display:block;text-decoration:underline;margin-top:1em}
+.single .article-actions a.pill {white-space:normal;text-align:center;max-width:100%}
+@media(max-width:950px),(max-aspect-ratio:11/10) {
+  .cover-text:not([data-story="piaf"]):not([data-story="sorochyntsi"]) h2 {font-size:calc(28 * var(--m))}
+  .cover-text:not([data-story="piaf"]):not([data-story="sorochyntsi"]) .subtitle {font-size:calc(15 * var(--m));margin-top:calc(5 * var(--m))}
+  .cover-text[data-story="rizdvo-v-odesi-2026"] .facts {font-size:calc(12.2 * var(--m));margin-top:calc(10 * var(--m));gap:.3em}
+  .cover-text[data-story="rizdvo-v-odesi-2026"] .expand {margin-top:calc(11 * var(--m))}
+}
+.single .article-actions {margin-top:1.75rem}
+.cover-text[data-story="rizdvo-v-odesi-2026"] :is(h2,.subtitle) {text-shadow:0 1px 5px #000,0 0 12px #000}

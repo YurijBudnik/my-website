@@ -1,0 +1,30 @@
+[aria-current=page]{border-bottom:1px solid var(--gold)}
+#contact{background:radial-gradient(ellipse at 32% 44%,#1c1714 0%,transparent 62%),linear-gradient(#080809,#111010 52%,var(--night))}
+.reach{min-height:88svh;display:flex;align-items:center;padding:clamp(120px,10vw,200px) 8.33% clamp(54px,5vw,120px);isolation:isolate}
+.details{width:100%;display:grid;grid-template-columns:44% 46%;justify-content:space-between;align-items:start}
+.details .eyebrow{display:flex;align-items:center;gap:1.2em}
+.details .eyebrow:before{content:"";width:3em;height:1px;background:currentColor}
+.details h1{font:400 clamp(72px,7.35vw,155px)/1 var(--serif);margin:.18em 0 .25em}
+.intro{font:400 clamp(19px,1.78vw,38px)/1.32 var(--serif);color:#ddd6cd;text-wrap:pretty}
+.details dl{margin:0 0 1.4rem}
+.channel{border-top:1px solid #d1b89542;padding:clamp(15px,1.38vw,32px) 0}
+.channel:last-child{border-bottom:1px solid #d1b89542}
+.channel dt{color:var(--gold);font:400 var(--label)/1.5 var(--sans)}
+.channel dd{margin:0;display:flex;align-items:center;justify-content:space-between;font:400 clamp(22px,2.55vw,56px)/1.25 var(--serif);letter-spacing:-.018em}
+.channel button{position:relative;width:44px;height:44px;color:#d8c3a5;margin-right:-10px}
+.channel svg{width:21px;margin:auto;stroke:currentColor;fill:none;stroke-width:1.4}
+.channel span:not(:empty){position:absolute;right:0;bottom:98%;font:400 13px var(--sans);white-space:nowrap;background:#302b26;padding:7px 12px;border-radius:4px}
+.details .social{margin-left:-9px;gap:14px}
+.details a,.channel button{transition:color .22s}
+.details a:hover,.channel button:hover{color:var(--gold)}
+.foot-wrap{flex-wrap:wrap}
+@media(max-width:760px),(max-aspect-ratio:11/10){
+ .reach{padding:clamp(116px,20svh,200px) 6% 54px;min-height:88svh}
+ .details{display:block}
+ .details h1{font-size:calc(64 * var(--m))}
+ .details .eyebrow{font-size:clamp(11px,2.8vw,15px);gap:1em}
+ .intro{font-size:clamp(19px,5.15vw,30px)}
+ .links{margin-top:clamp(32px,9vw,62px)}
+ .channel dd{font-size:clamp(21px,7.2vw,41px)}
+ .details .social{gap:18px}
+}

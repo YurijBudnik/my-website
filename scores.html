@@ -9,9 +9,11 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/CormorantGaramond_400Regular_Italic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
 <link rel="stylesheet" href="homepage.css">
-<link rel="stylesheet" href="scores.css?v=3">
-<script defer src="media-content.js?v=c3ce1db0a680"></script>
-<script defer src="scores.js?v=3"></script>
+<link rel="stylesheet" href="scores.css?v=4">
+  <link rel="stylesheet" href="score-cart.css?v=1">
+  <script defer src="media-content.js?v=c3ce1db0a680"></script>
+  <script defer src="score-cart.js?v=1"></script>
+  <script defer src="scores.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#shelf" data-en="Skip to sheet music">До нот</a>
@@ -37,7 +39,6 @@
           <button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button>
           <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
-        <button class="bag" id="cart-button" type="button" aria-label="Кошик" aria-haspopup="dialog"><svg class="line" aria-hidden="true"><use href="#bag-icon"/></svg><span id="cart-count"></span></button>
         <button type="button" class="menu-button" aria-label="Відкрити меню" data-label="Open menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
@@ -54,6 +55,7 @@
     </nav>
   </dialog>
   <main class="library" aria-labelledby="heading">
+    <div class="shelf-frame">
     <section class="shelf" id="shelf" aria-label="Нотні видання" data-label="Sheet music collection" tabindex="-1">
       <!-- One still background. Reuse regions of the original walnut photograph
            for the tabletop, the raised edge, and the two matching stands. -->
@@ -98,12 +100,15 @@
             <path fill="url(#fade-table)" d="M0 673L1100 730V918H0Z"/>
           </mask>
           <linearGradient id="desk-lip" x2="0" y2="1">
-            <stop offset=".72" stop-color="white"/><stop offset="1" stop-color="black"/>
+            <stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/>
           </linearGradient>
           <mask id="desk-blend" maskUnits="userSpaceOnUse" x="0" y="660" width="1100" height="256">
             <path d="M0 660H1100V916H0Z" fill="url(#desk-lip)"/>
           </mask>
-          <clipPath id="desk-top"><path d="M0 698L1100 755V918H0Z"/></clipPath>
+          <!-- Only the bare wall, table end and foreground of the photo.
+               The upright, board and brass stop belong exclusively to the track. -->
+          <clipPath id="clear-room"><path d="M790 0H1536V1024H0V881H1010V745L790 738Z"/></clipPath>
+          <clipPath id="desk-top"><path d="M0 697L1100 748V918H0Z"/></clipPath>
           <clipPath id="edge"><path d="M55 819L936 838L997 748V791L944 861Q941 869 929 866L56 829Z"/></clipPath>
           <clipPath id="board"><path d="M56 818L171 717L994 746Q998 746 997 750L936 839Z"/></clipPath>
           <clipPath id="upright"><path d="M77 796V150Q77 122 93 125L220 180Q230 185 230 200V724Z"/></clipPath>
@@ -134,7 +139,8 @@
             <path d="M689 791L775 729M695 792V815" stroke="#ffe5b6" fill="none" stroke-width="1.4"/>
           </g>
         </defs>
-        <use href="#walnut"/>
+        <rect width="1100" height="756" fill="url(#wall)"/>
+        <use href="#walnut" clip-path="url(#clear-room)"/>
         <g mask="url(#wall-mask)">
           <rect width="864" height="754" fill="url(#wall)"/>
           <use href="#walnut" transform="matrix(-1.22 0 0 1 1840 0)" opacity=".38"/>
@@ -178,6 +184,7 @@
       </button>
       <span id="shelf-status" role="status" class="spoken"></span>
     </section>
+    </div>
     <div class="introduction">
       <h1 id="heading" data-en="Sheet music">Ноти</h1>
       <p><span data-en="Solo accordion arrangements in the style of">Аранжування для баяна соло в&nbsp;стилі</span>&nbsp;<em>BayaNova</em>.</p>
@@ -232,13 +239,6 @@
   <dialog id="magnifier" aria-label="Перша сторінка" data-label="First page">
     <button type="button" class="close dismiss" aria-label="Закрити збільшений зразок" data-label="Close enlarged sample" autofocus></button>
     <div class="paper-view"><button type="button"><img alt=""></button></div>
-  </dialog>
-  <dialog id="cart" aria-labelledby="cart-title">
-    <button type="button" class="close dismiss" aria-label="Закрити кошик" data-label="Close cart" autofocus></button>
-    <h2 id="cart-title" data-en="Cart">Кошик</h2>
-    <ul id="items"></ul>
-    <p id="sum"><span data-en="Total">Разом</span><span></span></p>
-    <p id="cart-info"></p>
   </dialog>
   <noscript><p>Ноти для баяна соло · BayaNova</p>
     <a href="assets/editions/birds/sample.jpg">Birds of a feather</a>

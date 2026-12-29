@@ -13,7 +13,6 @@
   const audio = $('#demo');
   const seek = $('#seek');
   const play = $('#play');
-  const bagKey = 'budnik-cart-v3';
   const bilingual = $$('[data-en]').map(node => [node,node.textContent,node.dataset.en]);
   const labels = $$('[data-label]').map(node => [node,node.getAttribute('aria-label'),node.dataset.label]);
   const t = (ua,en) => english ? en : ua;
@@ -21,15 +20,16 @@
   const byline = s => ({'take-off':'Yamaha Demo Song',pirates:'Main Theme'})[s.id] || s.composer;
   const title = s => s.id === 'birds' ? 'Birds of a Feather' : s.title;
   const price = s => '$' + s.price;
+  const plurals = new Intl.PluralRules('uk');
   const format = ({pages}) => {
     const forms = {one:'сторінка',few:'сторінки',many:'сторінок'};
-    const plural = new Intl.PluralRules('uk').select(pages);
+    const plural = plurals.select(pages);
     return 'PDF · ' + pages + ' ' + t(forms[plural] || forms.many, pages === 1 ? 'page' : 'pages');
   };
   let english = false;
   let selected = null;
   let current = null;
-  let cart = readCart();
+  const cart = window.BayaNovaCart;
 
 
   function setLanguage(lang) {
@@ -59,7 +59,7 @@
 
   // Selection and physical displacement are independent. The info bar stays
   // usable when the pointer travels from a book down to the Open button.
-  const turn = $('.turn');
+  const turn = $('.shelf .turn');
   const track = $('.rack-track');
   const racks = $$('.rack');
   const initial = volumes.find(link => link.dataset.score === 'lujon');
@@ -87,11 +87,24 @@
     volumes.forEach(el => el.toggleAttribute('data-selected',el === link));
     describe(s);
   }
+  // Cache only the fixed hit areas. Transforming a jacket never invalidates them.
+  const jackets = new Map(volumes.map(link => [link,link.querySelector('.jacket')]));
+  let bounds;
+  function areas() {
+    return bounds ||= volumes.map(link => ({link,rect:link.getBoundingClientRect()}));
+  }
+  shelf.addEventListener('pointerenter',() => {
+    if (!moving && !shelfIndex) areas();
+  });
+  new ResizeObserver(() => {bounds = null;}).observe(shelf);
+  window.addEventListener('resize',() => {bounds = null;});
+  window.addEventListener('scroll',() => {bounds = null;},{passive:true});
+
   function releaseBook(link = tracking) {
-    if (!link) return;
+    if (!link || tracking !== link) return;
     link.classList.remove('tracking');
-    link.style.removeProperty('--pull');
-    if (tracking === link) tracking = null;
+    jackets.get(link).style.removeProperty('transform');
+    tracking = null;
   }
   function pull(link,amount) {
     if (link !== tracking) {
@@ -100,18 +113,21 @@
       link.classList.add('tracking');
       selectBook(link);
     }
-    link.style.setProperty('--pull',amount.toFixed(3));
+    const face = link === initial;
+    const dx = (face ? -1.1 : -8)*amount;
+    const sx = 1 + (face ? .027 : .12)*amount;
+    const sy = 1 + (face ? .033 : .044)*amount;
+    // Pointer position already supplies the easing. Only spring back on exit.
+    jackets.get(link).style.transform = 'translate3d('+dx+'%,0,0) scale('+sx+','+sy+')';
   }
   function follow(event) {
     if (event.pointerType === 'touch' || gesture || moving || shelfIndex || current || reader.open) return;
     const link = event.currentTarget;
-    // Measure the stationary link, never the transformed jacket. This keeps
-    // hover stable at the boundary between two adjacent spines.
-    const rect = link.getBoundingClientRect();
+    const {rect} = areas().find(area => area.link === link);
     const x = 2*(event.clientX-rect.left)/rect.width - 1;
     const y = 2*(event.clientY-rect.top)/rect.height - 1;
     const weight = Math.max(0,1-x*x)*Math.max(0,1-y*y);
-    pull(link, .035 + .965*weight);
+    pull(link, .08 + .92*weight);
   }
   function syncShelf() {
     const empty = shelfIndex === 1;
@@ -127,7 +143,8 @@
     releaseBook();
     shelf.classList.remove('dragging');
     track.style.removeProperty('--shift');
-    if (index === shelfIndex) return;
+    bounds = null;
+    if (index === shelfIndex && !moving) return;
     if (racks[0].contains(document.activeElement) || info.contains(document.activeElement)) turn.focus({preventScroll:true});
     shelfIndex = index;
     moving = !motion.matches;
@@ -137,11 +154,11 @@
     requestAnimationFrame(() => {
       const transitions = track.getAnimations?.() || [];
       Promise.allSettled(transitions.map(a => a.finished)).then(() => {
-        if (!track.getAnimations?.().length) moving = false;
+        if (!track.getAnimations?.().length) { moving = false; bounds = null; }
       });
     });
   }
-  track.ontransitionend = event => { if(event.target === track) moving = false; };
+  track.ontransitionend = event => { if (event.target === track) { moving = false; bounds = null; } };
   turn.onclick = () => switchShelf(1-shelfIndex);
   document.addEventListener('keydown',event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || $('dialog[open]')) return;
@@ -152,7 +169,12 @@
   });
   volumes.forEach((link,index) => {
     link.onpointerenter = link.onpointermove = follow;
-    link.onpointerleave = () => releaseBook(link);
+    link.onpointerleave = event => {
+      if (event.pointerType !== 'touch') releaseBook(link);
+    };
+    link.oncontextmenu = event => {
+      if (event.pointerType === 'touch' || gesture?.touch) event.preventDefault();
+    };
     link.onfocus = () => {
       if (gesture || current) return;
       selectBook(link);
@@ -173,47 +195,86 @@
       if (!shelfIndex && !moving) navigate(link.dataset.score);
     };
   });
-  // Native vertical scrolling and pinch zoom remain available. Only a
-  // horizontal drag grabs the track, so a tap still opens the book directly.
+  // Tap opens a book, a horizontal swipe moves the rack. Once a finger
+  // has settled on a spine, the same contact only browses the books.
   const library = $('.library');
+  const holdTime = 340;
+  function swiped(dx,width,elapsed) {
+    return Math.abs(dx) > Math.min(84,width*.14) ||
+      (Math.abs(dx) > 25 && Math.abs(dx)/Math.max(1,elapsed) > .45);
+  }
+  function cancelGesture() {
+    if (!gesture) return;
+    clearTimeout(gesture.timer);
+    const {mode} = gesture;
+    gesture = null;
+    if (mode === 'drag') switchShelf(shelfIndex);
+    if (mode === 'browse') releaseBook();
+  }
   library.addEventListener('pointerdown',event => {
+    if (!event.isPrimary) {cancelGesture(); return;}
     suppressed = false;
-    if (!event.isPrimary || event.button !== 0 || event.target.closest('button,.selection') || current) return;
-    gesture = {id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,start:event.timeStamp,drag:false,width:track.getBoundingClientRect().width};
+    if (event.button !== 0 || event.target.closest('button,.selection') || current) return;
+    const link = event.target.closest('.volume');
+    const g = gesture = {
+      id:event.pointerId, x:event.clientX, y:event.clientY, start:event.timeStamp,
+      touch:event.pointerType === 'touch', mode:'tap', width:track.getBoundingClientRect().width
+    };
+    if (!link || !g.touch || shelfIndex || moving) return;
+    g.timer = setTimeout(() => {
+      if (gesture !== g || g.mode !== 'tap' || current || moving || shelfIndex) return;
+      g.mode = 'browse';
+      suppressed = true;
+      areas();
+      library.setPointerCapture(g.id);
+      pull(link,1);
+    },holdTime);
   });
   library.addEventListener('pointermove',event => {
-    if (!gesture || gesture.id !== event.pointerId) return;
-    const dx = event.clientX-gesture.x, dy = event.clientY-gesture.y;
-    if (!gesture.drag) {
-      if (Math.max(Math.abs(dx),Math.abs(dy)) < 8) return;
-      if (Math.abs(dx) < Math.abs(dy)*1.15) {gesture = null; return;}
-      gesture.drag = true;
+    const g = gesture;
+    if (!g || g.id !== event.pointerId) return;
+    if (g.mode === 'browse') {
+      const hit = areas().find(({rect:r}) =>
+        event.clientX >= r.left && event.clientX < r.right &&
+        event.clientY >= r.top - 12 && event.clientY <= r.bottom + 12);
+      if (!hit) releaseBook();
+      else if (tracking !== hit.link) pull(hit.link,1);
+      return;
+    }
+    const dx = event.clientX-g.x, dy = event.clientY-g.y;
+    if (g.mode === 'tap') {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 9) return;
+      clearTimeout(g.timer);
+      if (Math.abs(dx) < Math.abs(dy)*1.15) {cancelGesture();return;}
+      g.mode = 'drag';
       suppressed = true;
-      library.setPointerCapture(event.pointerId);
+      library.setPointerCapture(g.id);
+      // A reverse swipe can start while the track is still settling.
+      g.origin = track.getBoundingClientRect().left - track.parentElement.getBoundingClientRect().left;
       shelf.classList.add('dragging');
       releaseBook();
     }
-    gesture.dx = dx;
     if (motion.matches) return;
-    const shift = Math.max(-100,Math.min(0,-100*shelfIndex+100*dx/gesture.width));
+    const shift = Math.max(-100,Math.min(0,100*(g.origin+dx)/g.width));
     track.style.setProperty('--shift',shift+'%');
   });
-  function finish(event) {
-    if (!gesture || gesture.id !== event.pointerId) return;
-    const {drag,dx,width,start} = gesture;
+  window.addEventListener('pointerup',event => {
+    const g = gesture;
+    if (!g || g.id !== event.pointerId) return;
+    if (g.mode !== 'drag') {cancelGesture();return;}
     gesture = null;
-    if (!drag) return;
-    const commit = event.type === 'pointerup' && (Math.abs(dx)>Math.min(84,width*.14) ||
-      (Math.abs(dx)>25 && Math.abs(dx)/(event.timeStamp-start)>.45));
+    const dx = event.clientX-g.x;
+    const commit = swiped(dx,g.width,event.timeStamp-g.start);
     switchShelf(commit ? (dx<0 ? 1 : 0) : shelfIndex);
-  }
-  library.addEventListener('pointerup',finish);
-  library.addEventListener('pointercancel',finish);
-  // Touch browsers implicitly capture the original book. The transfer to
-  // the track must not be mistaken for the end of the swipe.
-  library.addEventListener('lostpointercapture',event => {
-    if (event.target === library) finish(event);
   });
+  window.addEventListener('pointercancel',event => {
+    if (event.pointerId === gesture?.id) cancelGesture();
+  });
+  library.addEventListener('lostpointercapture',event => {
+    if (event.target === library && event.pointerId === gesture?.id) cancelGesture();
+  });
+  window.addEventListener('blur',cancelGesture);
+  window.addEventListener('pagehide',cancelGesture);
   library.addEventListener('click',event => {
     if (!suppressed || !event.detail) return;
     suppressed = false;
@@ -309,6 +370,41 @@
     event.preventDefault();
     adjacentBook(event.key === 'ArrowLeft' ? -1 : 1);
   });
+  // A swipe across either page must not also zoom the sample or close the
+  // dialog. The audio slider, purchase button and magnifier own their gestures.
+  let swipe = null;
+  let skipTap = false;
+  reader.addEventListener('pointerdown',event => {
+    if (!event.isPrimary) {swipe = null;skipTap = true;return;}
+    skipTap = false;
+    if (event.button !== 0 || event.target.closest('.book-tools,.dismiss,.turn')) return;
+    swipe = {id:event.pointerId,x:event.clientX,y:event.clientY,start:event.timeStamp};
+  });
+  reader.addEventListener('pointermove',event => {
+    if (event.pointerId !== swipe?.id || skipTap) return;
+    const dx = Math.abs(event.clientX-swipe.x), dy = Math.abs(event.clientY-swipe.y);
+    if (Math.max(dx,dy) < 9) return;
+    skipTap = true;
+    if (dx < dy*1.2) {swipe = null;return;}
+    reader.setPointerCapture(event.pointerId);
+  });
+  reader.addEventListener('pointerup',event => {
+    if (event.pointerId !== swipe?.id) return;
+    const dx = event.clientX-swipe.x, dy = event.clientY-swipe.y;
+    const elapsed = event.timeStamp-swipe.start;
+    swipe = null;
+    if (Math.abs(dx) <= Math.abs(dy)*1.2 || !swiped(dx,reader.clientWidth,elapsed)) return;
+    skipTap = true;
+    adjacentBook(dx < 0 ? 1 : -1);
+  });
+  reader.addEventListener('pointercancel',() => {swipe = null;});
+  reader.addEventListener('close',() => {swipe = null;skipTap = false;});
+  reader.addEventListener('click',event => {
+    if (!skipTap || !event.detail) return;
+    event.preventDefault();
+    event.stopPropagation();
+    skipTap = false;
+  },true);
   reader.oncancel = event => {event.preventDefault(); dismissReader();};
   reader.onclick = event => {
     if (event.target === reader || event.target.closest('.dismiss')) dismissReader();
@@ -388,73 +484,14 @@
   audio.onended = () => {audio.currentTime = 0;transport();progress();};
   window.addEventListener('pagehide',() => audio.pause());
 
-  // Keep the existing site's cart and its storage format.
-  function readCart() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(bagKey));
-      if (Array.isArray(saved)) return [...new Set(saved)].filter(id => catalogue.has(id));
-    } catch {}
-    return [];
-  }
-  function saveCart() {
-    try { localStorage.setItem(bagKey,JSON.stringify(cart)); } catch {}
-    updateBag();
-  }
   function updateBag() {
-    $('#cart-count').textContent = cart.length || '';
-    $('#cart-button').setAttribute('aria-label',t('Кошик','Cart')+' ('+cart.length+')');
-    if (current) {
-      $('#add span').textContent = cart.includes(current.id)
-        ? t('Відкрити кошик','Open cart')
-        : t('Додати до кошика','Add to cart')+' · '+price(current);
-    }
-    if (basket.open) listItems();
+    if (!current) return;
+    $('#add span').textContent = cart.has(current.id)
+      ? t('Відкрити кошик','Open cart')
+      : t('Додати до кошика','Add to cart')+' · '+price(current);
   }
-  function listItems() {
-    $('#items').replaceChildren();
-    let total = 0;
-    cart.forEach(id => {
-      const s = catalogue.get(id);
-      total += s.price;
-      const row = document.createElement('li');
-      const thumb = new Image();
-      thumb.alt = '';
-      thumb.src = s.cover;
-      const name = document.createElement('span');
-      name.textContent = title(s);
-      const cost = document.createElement('span');
-      cost.textContent = price(s);
-      const remove = document.createElement('button');
-      remove.className = 'close';
-      remove.setAttribute('aria-label',t('Видалити ','Remove ')+title(s));
-      remove.onclick = () => {
-        cart = cart.filter(item => item !== id);
-        saveCart();
-        $('#cart .dismiss').focus({preventScroll:true});
-      };
-      row.append(thumb,name,cost,remove);
-      $('#items').append(row);
-    });
-    $('#sum').hidden = !cart.length;
-    $('#sum span:last-child').textContent = '$'+total.toFixed(2);
-    $('#cart-info').textContent = cart.length
-      ? t('Онлайн-оплата ще не підключена. Вибрані ноти збережено у вашому кошику.','Online payment is not connected yet. Your selection is saved in this cart.')
-      : t('Кошик поки порожній.','Your cart is empty.');
-  }
-  function showBasket() {
-    listItems();
-    basket.showModal();
-  }
-  $('#cart-button').onclick = showBasket;
-  $('#cart .dismiss').onclick = () => basket.close();
-  $('#add').onclick = () => {
-    if (cart.includes(current.id)) {showBasket(); return;}
-    cart.push(current.id);
-    saveCart();
-  };
-  window.addEventListener('storage',event => {
-    if (event.key === bagKey || event.key === null) { cart = readCart(); updateBag(); }
-  });
+  document.addEventListener('scorecartchange',updateBag);
+  $('#add').onclick = () => cart.choose(current.id);
   let saved = 'ua';
   try {saved = localStorage.getItem('selectedLang');} catch {}
   setLanguage(saved);

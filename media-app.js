@@ -39,7 +39,14 @@
   const scoreUrl = score => `score-${score.id}.html`;
   const getScore = id => data.scores.find(score => score.id===id);
   let cart = [];
-  try {const saved=JSON.parse(localStorage.getItem('budnik-cart-v3')||'[]'); if(Array.isArray(saved))cart=[...new Set(saved)].filter(getScore);} catch {}
+  function readCart(){
+    cart = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem('budnik-cart-v3'));
+      if (Array.isArray(saved)) cart = [...new Set(saved)].filter(getScore);
+    } catch {}
+  }
+  readCart();
   let restoreFocus = null;
   let touchStart = null;
   let carouselObservers = [];
@@ -316,6 +323,13 @@
   });
   window.addEventListener('popstate',()=>{audio.pause();if(dialog.open)closeModal();render();});
   document.addEventListener('languagechange',e=>{state.lang=e.detail;render();if(dialog.open){if(dialog.dataset.kind==='cart')showCart();else closeModal();}});
-  window.addEventListener('storage',e=>{if(e.key==='budnik-cart-v3'){try{const saved=JSON.parse(e.newValue||'[]');cart=Array.isArray(saved)?[...new Set(saved)].filter(getScore):[];}catch{cart=[];}cartCount();syncCartButtons();syncCartButtons();}});
+  function refreshCart(){
+    readCart();
+    cartCount();
+    syncCartButtons();
+    if (dialog.open && dialog.dataset.kind==='cart') showCart();
+  }
+  window.addEventListener('pageshow',refreshCart);
+  window.addEventListener('storage',e=>{if(e.key==='budnik-cart-v3'||e.key===null)refreshCart();});
   render();
 })();

@@ -9,9 +9,9 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/CormorantGaramond_400Regular_Italic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
 <link rel="stylesheet" href="homepage.css">
-<link rel="stylesheet" href="scores.css?v=2">
+<link rel="stylesheet" href="scores.css?v=3">
 <script defer src="media-content.js?v=c3ce1db0a680"></script>
-<script defer src="scores.js?v=2"></script>
+<script defer src="scores.js?v=3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#shelf" data-en="Skip to sheet music">До нот</a>
@@ -195,13 +195,15 @@
   </main>
   <dialog id="reader" aria-labelledby="book-title">
     <button type="button" class="close dismiss" aria-label="Закрити книгу" data-label="Close book" autofocus></button>
+    <button type="button" class="turn" data-step="-1" aria-label="Попередня книга" data-label="Previous book"><svg class="line" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H26M17 2L26 10L17 18"/></svg></button>
+    <button type="button" class="turn" data-step="1" aria-label="Наступна книга" data-label="Next book"><svg class="line" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H26M17 2L26 10L17 18"/></svg></button>
     <div class="spread">
       <div class="inside">
         <img class="illustration" alt="">
         <div class="imprint">
           <svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg>
           <span>BayaNova</span>
-          <h2 id="book-title"></h2>
+          <h2 id="book-title" aria-live="polite"></h2>
           <p id="attribution"></p>
         </div>
       </div>

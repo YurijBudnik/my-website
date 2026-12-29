@@ -253,9 +253,9 @@
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
-      reader.close();
+      if (!s) reader.close();
     }
-    current = s || null;
+    if (!reader.open) current = s || null;
     shelf.removeAttribute('aria-busy');
     if (!s) {
       document.title = t('Ноти','Sheet music') + ' · BayaNova';
@@ -275,6 +275,7 @@
     await Promise.allSettled([art.decode(),sample.decode()]);
     if (token !== revision) return;
     shelf.removeAttribute('aria-busy');
+    current = s;
     $('.illustration').replaceWith(art);
     $('#sample').replaceWith(sample);
     document.title = title(s) + ' · BayaNova';
@@ -287,9 +288,27 @@
     $('#book-format').textContent = format(s);
     updateBag();
     setDemo(s);
-    reader.showModal();
+    if (!reader.open) reader.showModal();
   }
   window.addEventListener('popstate',renderRoute);
+  // Keep a single history entry for the entire reading session.
+  function adjacentBook(step) {
+    const url = new URL(location.href);
+    const index = volumes.findIndex(link => link.dataset.score === url.searchParams.get('score'));
+    const next = volumes[(index + step + volumes.length) % volumes.length];
+    url.searchParams.set('score',next.dataset.score);
+    history.replaceState(history.state,'',url);
+    renderRoute();
+  }
+  $$('#reader [data-step]').forEach(button => {
+    button.onclick = () => adjacentBook(Number(button.dataset.step));
+  });
+  reader.addEventListener('keydown',event => {
+    if (event.target === seek || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    adjacentBook(event.key === 'ArrowLeft' ? -1 : 1);
+  });
   reader.oncancel = event => {event.preventDefault(); dismissReader();};
   reader.onclick = event => {
     if (event.target === reader || event.target.closest('.dismiss')) dismissReader();

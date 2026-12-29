@@ -57,8 +57,8 @@
   menu.querySelectorAll('a,button').forEach(link => link.onclick = () => menu.close());
   menu.onclose = () => menuButton.setAttribute('aria-expanded','false');
 
-  // Selection and physical displacement are independent. The info bar stays
-  // usable when the pointer travels from a book down to the Open button.
+  // The selection persists while the pointer moves to the Open button.
+  // Only the selected book may also follow the pointer or a long press.
   const turn = $('.shelf .turn');
   const track = $('.rack-track');
   const racks = $$('.rack');
@@ -81,6 +81,7 @@
   }
   function selectBook(link) {
     if (!link || shelfIndex) return;
+    if (tracking && tracking !== link) releaseBook();
     const s = catalogue.get(link.dataset.score);
     if (s === selected) return;
     selected = s;
@@ -108,17 +109,14 @@
   }
   function pull(link,amount) {
     if (link !== tracking) {
-      releaseBook();
+      selectBook(link);
       tracking = link;
       link.classList.add('tracking');
-      selectBook(link);
     }
-    const face = link === initial;
-    const dx = (face ? -1.1 : -8)*amount;
-    const sx = 1 + (face ? .027 : .12)*amount;
-    const sy = 1 + (face ? .033 : .044)*amount;
-    // Pointer position already supplies the easing. Only spring back on exit.
-    jackets.get(link).style.transform = 'translate3d('+dx+'%,0,0) scale('+sx+','+sy+')';
+    // Keep the exposed cover against the brass stop as it comes forward.
+    jackets.get(link).style.transform = link === initial
+      ? 'scale(' + (1 + .015*amount) + ')'
+      : 'translate3d('+(-8*amount)+'%,0,0) scale('+(1 + .12*amount)+','+(1 + .044*amount)+')';
   }
   function follow(event) {
     if (event.pointerType === 'touch' || gesture || moving || shelfIndex || current || reader.open) return;

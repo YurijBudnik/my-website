@@ -24,7 +24,7 @@
     audioPause:svg('<path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M17 8v8M21 8v8"/>','audio-pause'),
     videoScreen:svg('<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m10 8.5 6 3.5-6 3.5Z"/>','video-screen'),
     photo:svg('<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="16" cy="8" r="2"/><path d="m2 17 6-7 8 8M13 15l3-3 6 6"/>','photo'),
-    score:svg('<path d="M14 2H6a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V9Z M14 2v5a2 2 0 0 0 2 2h5M6 11h5M6 14h5M6 17h3M18 14h1M18 17h1M14 17v-6l3 2"/><ellipse cx="12" cy="18" rx="2" ry="1.4" transform="rotate(-25 12 18)"/>','score'),
+    score:svg('<use href="assets/score-icon.svg#sheet" width="24" height="24"/>','score'),
     video:svg('<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/>','video'),
     left:svg('<path d="m15 5-7 7 7 7"/>','left'),
     right:svg('<path d="m9 5 7 7-7 7"/>','right'),

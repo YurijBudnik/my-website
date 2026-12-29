@@ -42,7 +42,11 @@ nav a[aria-current]::after {transform:scaleX(1);opacity:1;background:var(--gold)
 .volume[data-score="take-off"] {--x:243;--y:120;--w:51;--h:680}
 .volume[data-score="pirates"] {--x:294;--y:118;--w:51;--h:685}
 .volume[data-score="amar-pelos-dois"] {--x:345;--y:115;--w:51;--h:690}
-.volume[data-score="lujon"] {--x:395;--y:110;--w:374;--h:708}
+/* The stop belongs to the rack, so its occlusion stays fixed during a pull. */
+.volume[data-score="lujon"] {
+  --x:395;--y:110;--w:374;--h:708;
+  clip-path:polygon(-10% -10%,110% -10%,110% 85%,101% 89%,79% 97%,78.5% 110%,-10% 110%);
+}
 .jacket {position:absolute;inset:0;pointer-events:none;transform-origin:center 55%;transition:transform .15s ease-out;isolation:isolate}
 @media (any-hover:hover) {
   .shelf:hover .jacket,.shelf:focus-within .jacket {will-change:transform}
@@ -55,12 +59,29 @@ nav a[aria-current]::after {transform:scaleX(1);opacity:1;background:var(--gold)
 .spine::after,.front::after {content:"";position:absolute;inset:0;background:url("assets/shelf/paper.webp");opacity:.15}
 .spine .emblem {position:absolute;left:23%;width:54%;height:3.1%;top:7%;color:#955c1c;filter:drop-shadow(.4px .75px .35px #fff2c2)}
 .lettering {position:absolute;inset:0;width:100%;height:100%;fill:#1e140f;stroke:#281a14;stroke-width:.56;font:400 19.25px var(--serif);letter-spacing:1.88px}
-.volume[data-score="lujon"] .jacket {filter:drop-shadow(-1px 3px 3px #160806b8)}
+/* Return the spine to the row without moving its pointer hit area. */
+.volume[data-score="lujon"] .jacket {
+  transform-origin:right bottom;
+  filter:drop-shadow(-1px 3px 3px #160806b8);
+  transition:translate .15s ease-out,scale .15s ease-out,filter .15s ease-out,transform .15s ease-out;
+}
+.volume[data-score="lujon"].tracking .jacket {transition-property:translate,scale,filter}
+.volume[data-score="lujon"]:not([data-selected]) .jacket {
+  translate:-4% -1.3%;
+  scale:.96 .982;
+  filter:drop-shadow(0 1px 1px #16080677) brightness(.91);
+}
 .volume[data-score="lujon"] .spine {width:14.1%;background:linear-gradient(90deg,#9e806b,#d9c3ae 6%,#ebd9c8 74%,#f5e4d3 90%,#b9a089)}
-.front {position:absolute;inset:0 0 0 13.7%;container-type:inline-size;clip-path:polygon(0 0,98.8% 4.9%,99.6% 5.45%,99.6% 87.7%,75.5% 95.1%,0 99.92%);background:linear-gradient(138deg,transparent 9%,#f8e9d7 18%,transparent 23%,#fff5e535 35%),linear-gradient(100deg,#c5b09c,#eddbc9 5%,#e9d6c2 65%,#d4bcaa)}
+.front {position:absolute;inset:0 0 0 13.7%;container-type:inline-size;clip-path:polygon(0 0,98.8% 4.9%,99.6% 5.45%,99.6% 94.4%,98.8% 95%,0 99.92%);background:linear-gradient(138deg,transparent 9%,#f8e9d7 18%,transparent 23%,#fff5e535 35%),linear-gradient(100deg,#c5b09c,#eddbc9 5%,#e9d6c2 65%,#d4bcaa)}
 .lake {position:absolute;inset:0;background:url("assets/shelf/lujon.webp") right top / 115.88% 100% no-repeat;clip-path:inset(16% 0 16.8%);-webkit-mask-image:linear-gradient(transparent 16%,#000 21% 79%,transparent 83.2%);mask-image:linear-gradient(transparent 16%,#000 21% 79%,transparent 83.2%)}
-.front .emblem {position:absolute;top:7.35%;left:46%;width:13%;height:4.3%;color:#ac7227}
-.signature {position:absolute;top:12.3%;left:52.5%;transform:translateX(-50%);font:400 8.45cqw/1 var(--serif);color:#2d1b10;letter-spacing:-.017em}
+/* The far edge of the printed cover spans 5%..95% of its height.
+   Project both marks onto that plane, leaving the original artwork intact. */
+.cover-brand {
+  position:absolute;inset:0;transform-origin:left center;
+  transform:perspective(300cqw) rotateY(16.7deg) scaleX(1.16);
+}
+.front .emblem {position:absolute;top:4.9%;left:43.5%;width:13%;height:4.3%;color:#ac7227}
+.signature {position:absolute;top:10.2%;left:50%;transform:translateX(-50%);font:400 8.45cqw/1 var(--serif);color:#2d1b10;letter-spacing:-.017em}
 .front::before {content:"";position:absolute;inset:0;z-index:1;clip-path:polygon(0 0,100% 5%,100% 95%,0% 100%,0% 99.58%,99% 94.6%,99% 5.6%,0 .34%);background:linear-gradient(160deg,#fff8ec,#fff2daaa 22%,#5c36244d 80%,#674932)}
 .turn {position:absolute;z-index:3;top:46%;left:55.7%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(46px,4.15vw,76px);aspect-ratio:1;border:1px solid #e5bd82ae;border-radius:50%;background:#1c0e065c;color:#ffda9c;box-shadow:0 3px 16px #28120640;transition:background .2s,border-color .2s}
 .turn .line {width:50%;height:auto;stroke-width:1.35}

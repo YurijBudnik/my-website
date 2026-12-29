@@ -77,7 +77,7 @@ const extraWaves={"assets/audio/track-05.mp3": [[60, 81, 82, 73, 69, 70, 71, 71,
   }
   const icons={
     video:'<path fill="currentColor" fill-rule="evenodd" d="M4 4h16q4 0 4 4v8q0 4-4 4H4q-4 0-4-4V8q0-4 4-4M10 8v8l6-4Z"/>',
-    score:'<path stroke="currentColor" stroke-width="1.6" fill="none" d="M4 2h11l5 5v15H4ZM14 2v6h6M8 12h8M8 16h6"/>',
+    score:'<use href="assets/score-icon.svg#sheet" width="24" height="24"/>',
     cloud:'<path fill="currentColor" d="M10 18V7a6 6 0 0 1 11 4 3.5 3.5 0 0 1 0 7Z"/><path stroke="currentColor" stroke-width="1.6" d="M2 13v4M5 10v8M8 8v10"/>'
   };
   const rank=t=>order.includes(t.src)?order.indexOf(t.src):order.length;

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="310 320 634 634">
+  <symbol id="sheet" viewBox="310 320 634 634">
+    <g fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M460 336H730Q740 336 746 342L856 452Q862 458 862 467V870A68 68 0 0 1 794 938H460A68 68 0 0 1 392 870V404A68 68 0 0 1 460 336ZM738 337V432Q738 467 774 467H862"/>
+      <path d="M452 584H629M452 649H629M452 714H629M452 778H543M782 584H803M722 649H803M718 714H803M714 778H803"/>
+      <ellipse cx="623" cy="792" rx="56" ry="34" transform="rotate(-31 623 792)"/>
+      <path d="M673 773V532"/>
+    </g>
+    <path fill="currentColor" stroke="none" d="M662 535Q673 509 685 531C701 560 721 560 743 578C767 598 761 635 735 646C752 610 724 602 705 590Q690 581 669 551Z"/>
+  </symbol>
+  <use href="#sheet" x="310" y="320" width="634" height="634"/>
+</svg>

@@ -230,17 +230,17 @@
       pull(link,1);
     },holdTime);
   });
+  function browseAt(event) {
+    // Keep the last spine selected even if the finger slips beyond the row.
+    const hit = areas().find(({rect:r}) =>
+      event.clientX >= r.left && event.clientX < r.right &&
+      event.clientY >= r.top - 12 && event.clientY <= r.bottom + 12);
+    if (hit && tracking !== hit.link) pull(hit.link,1);
+  }
   library.addEventListener('pointermove',event => {
     const g = gesture;
     if (!g || g.id !== event.pointerId) return;
-    if (g.mode === 'browse') {
-      const hit = areas().find(({rect:r}) =>
-        event.clientX >= r.left && event.clientX < r.right &&
-        event.clientY >= r.top - 12 && event.clientY <= r.bottom + 12);
-      if (!hit) releaseBook();
-      else if (tracking !== hit.link) pull(hit.link,1);
-      return;
-    }
+    if (g.mode === 'browse') return browseAt(event);
     const dx = event.clientX-g.x, dy = event.clientY-g.y;
     if (g.mode === 'tap') {
       if (Math.max(Math.abs(dx),Math.abs(dy)) < 9) return;
@@ -261,6 +261,12 @@
   window.addEventListener('pointerup',event => {
     const g = gesture;
     if (!g || g.id !== event.pointerId) return;
+    if (g.mode === 'browse') {
+      // End capture without retracting the book or activating its link.
+      gesture = null;
+      browseAt(event);
+      return;
+    }
     if (g.mode !== 'drag') {cancelGesture();return;}
     gesture = null;
     const dx = event.clientX-g.x;

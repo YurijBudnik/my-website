@@ -1,9 +1,10 @@
 /* The wide composition follows the 2160 × 1637 proof at 1.5 px per design unit. */
-:root { --u:min(.069444444vw,1.55px); --u:min(.069444444vw,max(.137svh,.057vw,.675px),1.55px) }
+/* Restrict the bellows scale to the news content. The mast uses homepage.css. */
+.journal-page > :not(.mast,.menu) { --u:min(.069444444vw,1.55px); --u:min(.069444444vw,max(.137svh,.057vw,.675px),1.55px) }
 [hidden] {display:none!important}
 .journal-page {background:var(--black)}
-.mast nav,.foot-wrap nav {white-space:nowrap}
-.mast nav {gap:calc(35 * var(--u))}
+.foot-wrap nav {white-space:nowrap}
+
 nav a[aria-current]:after {transform:scaleX(1);opacity:1;background:var(--gold);height:2px;border-radius:2px}
 .menu nav a[aria-current]:after {bottom:-.1em}
 .spoken {position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
@@ -124,24 +125,19 @@ footer.frame {background:var(--black);box-shadow:none}
 .zoom[aria-pressed=true] {max-height:none;margin:auto;cursor:zoom-out}
 .zoom[aria-pressed=true] img {max-width:none;max-height:none;width:max(100vw,910px)}
 @media(max-width:1100px) {
-  .mast nav {gap:1.7vw;font-size:.885rem}
+
   .counter {gap:12px}
   .foot-wrap {min-height:94px}
 }
 @media(max-width:950px), (min-aspect-ratio:22/10) {
-  .mast nav {display:none}
-  .menu-button {display:block}
-  .languages {margin-right:.35em}
+
   .foot-wrap {flex-wrap:wrap;gap:6px;padding-block:22px}
   .foot-wrap nav {order:3;width:100%;justify-content:space-between}
 }
 @media(max-width:950px),(max-aspect-ratio:11/10) {
   .journal-page {--m:min(.24875622vw,1.55px);--inset:calc(24 * var(--m));--button:clamp(44px,calc(47 * var(--m)),64px);--ui:max(.9rem,calc(15.5 * var(--m)))}
-  .frame {width:min(100%,calc(402 * var(--m)))}
-  .mast-inner {padding-inline:calc(22 * var(--m));height:calc(78 * var(--m));min-height:64px}
-  .mast .brand,.foot-wrap .brand {font-size:max(1.4rem,calc(27 * var(--m)))}
-  .languages {margin:0}
-  .languages button {min-width:max(34px,calc(41 * var(--m)))}
+  .journal-page .frame:not(.mast-inner) {width:min(100%,calc(402 * var(--m)))}
+  .foot-wrap .brand {font-size:max(1.4rem,calc(27 * var(--m)))}
   .showcase {--unit:calc(.735 * var(--m));padding:calc(88 * var(--m)) 0 calc(36 * var(--m))}
   .showcase:before {inset:0 auto auto 50%;width:184%;height:100%;transform:translateX(-50%);background:radial-gradient(ellipse closest-side at 50% 53%,#593d26a6,#3b2a1e86 52%,#18120e63 82%,transparent)}
   #heading {position:relative;inset:auto;font-size:calc(70 * var(--m));text-align:center;margin-bottom:calc(31 * var(--m))}

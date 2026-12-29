@@ -30,7 +30,7 @@
   let selected = null;
   let current = null;
   let cart = readCart();
-  let hideTimer;
+
 
   function setLanguage(lang) {
     english = lang === 'en';
@@ -42,6 +42,7 @@
     $$('[data-lang]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === choice)));
     volumes.forEach(link => link.setAttribute('aria-label',t('Розгорнути ','Open ') + title(catalogue.get(link.dataset.score))));
     if (selected) describe(selected);
+    syncShelf();
     updateBag();
     try { localStorage.setItem('selectedLang',choice); } catch {}
   }
@@ -56,7 +57,19 @@
   menu.querySelectorAll('a,button').forEach(link => link.onclick = () => menu.close());
   menu.onclose = () => menuButton.setAttribute('aria-expanded','false');
 
-  // Hit areas remain stationary. Only the facing of each book moves.
+  // Selection and physical displacement are independent. The info bar stays
+  // usable when the pointer travels from a book down to the Open button.
+  const turn = $('.turn');
+  const track = $('.rack-track');
+  const racks = $$('.rack');
+  const initial = volumes.find(link => link.dataset.score === 'lujon');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let shelfIndex = 0;
+  let gesture = null;
+  let moving = false;
+  let suppressed = false;
+  let tracking = null;
+
   function describe(s) {
     $('#title').textContent = title(s);
     $('#title').classList.toggle('long',s.title.length > 15);
@@ -66,76 +79,147 @@
     $('#open-book').href = 'scores.html?score=' + s.id;
     $('#open-book').setAttribute('aria-label', t('Розгорнути ','Open ') + title(s));
   }
-  function highlight(link) {
-    clearTimeout(hideTimer);
-    const index = volumes.indexOf(link);
-    if (index < 0) return;
+  function selectBook(link) {
+    if (!link || shelfIndex) return;
     const s = catalogue.get(link.dataset.score);
-    if (selected !== s) {
-      selected = s;
-      volumes.forEach((el,i) => {
-        el.classList.toggle('active', i === index);
-        el.classList.toggle('near', Math.abs(i-index) === 1);
-      });
-      describe(s);
+    if (s === selected) return;
+    selected = s;
+    volumes.forEach(el => el.toggleAttribute('data-selected',el === link));
+    describe(s);
+  }
+  function releaseBook(link = tracking) {
+    if (!link) return;
+    link.classList.remove('tracking');
+    link.style.removeProperty('--pull');
+    if (tracking === link) tracking = null;
+  }
+  function pull(link,amount) {
+    if (link !== tracking) {
+      releaseBook();
+      tracking = link;
+      link.classList.add('tracking');
+      selectBook(link);
     }
-    info.inert = false;
-    info.classList.add('visible');
+    link.style.setProperty('--pull',amount.toFixed(3));
   }
-  function clearSelection() {
-    if (reader.open || info.matches(':focus-within') || shelf.matches(':focus-visible')) return;
-    volumes.forEach(link => link.classList.remove('active','near'));
-    selected = null;
-    info.inert = true;
-    info.classList.remove('visible');
+  function follow(event) {
+    if (event.pointerType === 'touch' || gesture || moving || shelfIndex || current || reader.open) return;
+    const link = event.currentTarget;
+    // Measure the stationary link, never the transformed jacket. This keeps
+    // hover stable at the boundary between two adjacent spines.
+    const rect = link.getBoundingClientRect();
+    const x = 2*(event.clientX-rect.left)/rect.width - 1;
+    const y = 2*(event.clientY-rect.top)/rect.height - 1;
+    const weight = Math.max(0,1-x*x)*Math.max(0,1-y*y);
+    pull(link, .035 + .965*weight);
   }
-  function hideLater() {
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(clearSelection,1150);
+  function syncShelf() {
+    const empty = shelfIndex === 1;
+    shelf.classList.toggle('empty',empty);
+    racks.forEach((rack,i) => rack.inert = i !== shelfIndex);
+    info.inert = empty;
+    info.classList.toggle('visible',!empty);
+    turn.setAttribute('aria-controls',racks[1-shelfIndex].id);
+    turn.setAttribute('aria-label',empty ? t('Попередня поличка','Previous shelf') : t('Наступна поличка','Next shelf'));
+    $('#shelf-status').textContent = empty ? t('Поличка 2 з 2, порожня','Shelf 2 of 2, empty') : t('Поличка 1 з 2','Shelf 1 of 2');
   }
-  info.onpointerenter = () => clearTimeout(hideTimer);
-  info.onpointerleave = hideLater;
-  info.onfocusout = hideLater;
-  let gesture = null;
-  let suppressClick = false;
+  function switchShelf(index) {
+    releaseBook();
+    shelf.classList.remove('dragging');
+    track.style.removeProperty('--shift');
+    if (index === shelfIndex) return;
+    if (racks[0].contains(document.activeElement) || info.contains(document.activeElement)) turn.focus({preventScroll:true});
+    shelfIndex = index;
+    moving = !motion.matches;
+    syncShelf();
+    if (!shelfIndex) selectBook(initial);
+    // A rapid direction reversal can finish without a transitionend event.
+    requestAnimationFrame(() => {
+      const transitions = track.getAnimations?.() || [];
+      Promise.allSettled(transitions.map(a => a.finished)).then(() => {
+        if (!track.getAnimations?.().length) moving = false;
+      });
+    });
+  }
+  track.ontransitionend = event => { if(event.target === track) moving = false; };
+  turn.onclick = () => switchShelf(1-shelfIndex);
+  document.addEventListener('keydown',event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || $('dialog[open]')) return;
+    if (event.key === 'Escape' && current) { dismissReader(); return; }
+    if (current || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    switchShelf(event.key === 'ArrowRight' ? 1 : 0);
+  });
   volumes.forEach((link,index) => {
-    link.onpointerenter = event => {
-      if (event.pointerType !== 'touch' && !reader.open) highlight(link);
+    link.onpointerenter = link.onpointermove = follow;
+    link.onpointerleave = () => releaseBook(link);
+    link.onfocus = () => {
+      if (gesture || current) return;
+      selectBook(link);
+      if (link.matches(':focus-visible')) pull(link,1);
     };
-    link.onpointerleave = event => { if (event.pointerType !== 'touch') hideLater(); };
-    link.onfocus = () => highlight(link);
-    link.onblur = hideLater;
+    link.onblur = () => releaseBook(link);
     link.ondragstart = event => event.preventDefault();
     link.onkeydown = event => {
       if (event.key === ' ') { event.preventDefault(); link.click(); return; }
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      if (!['ArrowUp','ArrowDown','Home','End'].includes(event.key)) return;
       event.preventDefault();
-      const next = {Home:0,End:volumes.length-1,ArrowLeft:index-1,ArrowRight:index+1}[event.key];
-      volumes[(next + volumes.length) % volumes.length].focus({preventScroll:true});
-    };
-    link.onpointerdown = event => {
-      suppressClick = false;
-      if (event.pointerType !== 'touch' || !event.isPrimary) return;
-      gesture = {x:event.clientX, id:event.pointerId};
-      highlight(link);
+      const next = {Home:0,End:volumes.length-1,ArrowUp:index-1,ArrowDown:index+1}[event.key];
+      volumes[(next+volumes.length)%volumes.length].focus({preventScroll:true});
     };
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (suppressClick && event.detail) { suppressClick = false; return; }
-      navigate(link.dataset.score);
+      if (!shelfIndex && !moving) navigate(link.dataset.score);
     };
   });
-  shelf.onpointermove = event => {
-    if (!gesture || event.pointerId !== gesture.id) return;
-    if (Math.abs(event.clientX-gesture.x) > 7) suppressClick = true;
-    const link = document.elementFromPoint(event.clientX,event.clientY)?.closest('.volume');
-    if (link) highlight(link);
-  };
-  shelf.onpointerup = shelf.onpointercancel = () => {gesture = null;};
-  $('.library').onpointerdown = event => {
-    if (!event.target.closest('.volume,.selection') && !reader.open) clearSelection();
-  };
+  // Native vertical scrolling and pinch zoom remain available. Only a
+  // horizontal drag grabs the track, so a tap still opens the book directly.
+  const library = $('.library');
+  library.addEventListener('pointerdown',event => {
+    suppressed = false;
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button,.selection') || current) return;
+    gesture = {id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,start:event.timeStamp,drag:false,width:track.getBoundingClientRect().width};
+  });
+  library.addEventListener('pointermove',event => {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const dx = event.clientX-gesture.x, dy = event.clientY-gesture.y;
+    if (!gesture.drag) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) < Math.abs(dy)*1.15) {gesture = null; return;}
+      gesture.drag = true;
+      suppressed = true;
+      library.setPointerCapture(event.pointerId);
+      shelf.classList.add('dragging');
+      releaseBook();
+    }
+    gesture.dx = dx;
+    if (motion.matches) return;
+    const shift = Math.max(-100,Math.min(0,-100*shelfIndex+100*dx/gesture.width));
+    track.style.setProperty('--shift',shift+'%');
+  });
+  function finish(event) {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const {drag,dx,width,start} = gesture;
+    gesture = null;
+    if (!drag) return;
+    const commit = event.type === 'pointerup' && (Math.abs(dx)>Math.min(84,width*.14) ||
+      (Math.abs(dx)>25 && Math.abs(dx)/(event.timeStamp-start)>.45));
+    switchShelf(commit ? (dx<0 ? 1 : 0) : shelfIndex);
+  }
+  library.addEventListener('pointerup',finish);
+  library.addEventListener('pointercancel',finish);
+  // Touch browsers implicitly capture the original book. The transfer to
+  // the track must not be mistaken for the end of the swipe.
+  library.addEventListener('lostpointercapture',event => {
+    if (event.target === library) finish(event);
+  });
+  library.addEventListener('click',event => {
+    if (!suppressed || !event.detail) return;
+    suppressed = false;
+    event.preventDefault();
+    event.stopPropagation();
+  },true);
   $('#open-book').onclick = event => {
     if (!selected || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -144,6 +228,7 @@
 
   // One history entry per opening. Direct edition links also close onto the shelf.
   function navigate(id) {
+    if (current) return;
     const url = new URL(location.href);
     url.searchParams.set('score',id);
     history.pushState({fromShelf:true},'',url);
@@ -156,38 +241,53 @@
     history.replaceState(null,'',url);
     renderRoute();
   }
-  function renderRoute() {
+  // Decode new elements off-screen. Discarding a superseded request prevents
+  // a slow response from an earlier book entering the next spread.
+  let revision = 0;
+  async function renderRoute() {
+    const token = ++revision;
     const s = catalogue.get(new URL(location.href).searchParams.get('score'));
     if (zoom.open) zoom.close();
     if (basket.open) basket.close();
+    if (reader.open) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      reader.close();
+    }
+    current = s || null;
+    shelf.removeAttribute('aria-busy');
     if (!s) {
       document.title = t('Ноти','Sheet music') + ' · BayaNova';
-      if (reader.open) {
-        audio.pause();
-        audio.removeAttribute('src');
-        audio.load();
-        reader.close();
-        current = null;
-        if (matchMedia('(hover:hover)').matches && !shelf.matches(':focus-within')) hideLater();
-      }
       return;
     }
-    current = s;
+    switchShelf(0);
+    selectBook(volumes.find(link => link.dataset.score === s.id));
+    shelf.setAttribute('aria-busy','true');
+    const art = new Image();
+    art.className = 'illustration';
+    art.alt = '';
+    art.src = 'assets/shelf/' + (s.id === 'lujon' ? 'lake' : s.id) + '.webp';
+    const sample = new Image();
+    sample.id = 'sample';
+    sample.alt = t('Перша сторінка — ','First page — ') + title(s);
+    sample.src = s.sample;
+    await Promise.allSettled([art.decode(),sample.decode()]);
+    if (token !== revision) return;
+    shelf.removeAttribute('aria-busy');
+    $('.illustration').replaceWith(art);
+    $('#sample').replaceWith(sample);
     document.title = title(s) + ' · BayaNova';
-    highlight(volumes.find(link => link.dataset.score === s.id));
     const name = $('#book-title');
     name.textContent = title(s);
     name.className = s.title.length > 19 ? 'long' : s.title.length >= 14 ? 'medium' : '';
     $('#attribution').textContent = byline(s);
     $('#attribution').classList.toggle('extended',byline(s).length > 30);
     $('.spread').dataset.id = s.id;
-    $('.illustration').src = 'assets/shelf/' + (s.id === 'lujon' ? 'lake' : s.id) + '.webp';
-    $('#sample').src = s.sample;
-    $('#sample').alt = t('Перша сторінка — ','First page — ') + title(s);
     $('#book-format').textContent = format(s);
     updateBag();
     setDemo(s);
-    if (!reader.open) reader.showModal();
+    reader.showModal();
   }
   window.addEventListener('popstate',renderRoute);
   reader.oncancel = event => {event.preventDefault(); dismissReader();};
@@ -202,8 +302,9 @@
     enlargement.setAttribute('aria-label',enlarged ? t('Зменшити','Zoom out') : t('Збільшити','Zoom in'));
   }
   $('.first-page').onclick = () => {
-    $('.paper-view img').src = current.sample;
-    $('.paper-view img').alt = $('#sample').alt;
+    const enlarged = $('#sample').cloneNode();
+    enlarged.removeAttribute('id');
+    enlargement.replaceChildren(enlarged);
     zoomState(false);
     zoom.showModal();
     paper.scrollTo(0,0);
@@ -338,5 +439,6 @@
   let saved = 'ua';
   try {saved = localStorage.getItem('selectedLang');} catch {}
   setLanguage(saved);
+  selectBook(initial);
   renderRoute();
 })();

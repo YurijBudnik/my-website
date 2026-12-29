@@ -9,20 +9,21 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/CormorantGaramond_400Regular_Italic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/home/fonts/Inter_400Regular.woff2" crossorigin>
 <link rel="stylesheet" href="homepage.css">
-<link rel="stylesheet" href="scores.css?v=1">
+<link rel="stylesheet" href="scores.css?v=2">
 <script defer src="media-content.js?v=c3ce1db0a680"></script>
-<script defer src="scores.js?v=1"></script>
+<script defer src="scores.js?v=2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#shelf" data-en="Skip to sheet music">До нот</a>
   <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="bellows" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></symbol>
     <symbol viewBox="0 0 24 24" id="bag-icon"><path d="M4 7.5h16l1.5 14h-19zM8 8V5.6a4 4 0 0 1 8 0V8"/></symbol>
     <symbol viewBox="0 0 24 24" id="pdf"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 13h8M8 17h6"/></symbol>
     <symbol viewBox="0 0 24 24" id="expand"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
   </svg>
   <header class="mast">
     <div class="frame mast-inner">
-      <a class="brand" href="index.html"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a>
+      <a class="brand" href="index.html"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg>BayaNova</a>
       <nav aria-label="Основне меню" data-label="Main navigation">
           <a href="biography.html" data-en="Biography">Біографія</a>
           <a href="concerts.html" data-en="Concerts">Концерти</a>
@@ -42,7 +43,7 @@
     </div>
   </header>
   <dialog id="mobile-nav" class="menu" aria-label="Меню" data-label="Menu">
-    <div class="menu-bar"><a class="brand" href="index.html"><svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>BayaNova</a><button type="button" class="close" aria-label="Закрити меню" data-label="Close menu"></button></div>
+    <div class="menu-bar"><a class="brand" href="index.html"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg>BayaNova</a><button type="button" class="close" aria-label="Закрити меню" data-label="Close menu"></button></div>
     <nav>
           <a href="biography.html" data-en="Biography">Біографія</a>
           <a href="concerts.html" data-en="Concerts">Концерти</a>
@@ -54,20 +55,135 @@
   </dialog>
   <main class="library" aria-labelledby="heading">
     <section class="shelf" id="shelf" aria-label="Нотні видання" data-label="Sheet music collection" tabindex="-1">
-      <a class="volume" data-score="birds" href="scores.html?score=birds" aria-haspopup="dialog" aria-label="Birds of a feather"><span class="jacket"></span></a>
-      <a class="volume" data-score="as-it-was" href="scores.html?score=as-it-was" aria-haspopup="dialog" aria-label="As It Was"><span class="jacket"></span></a>
-      <a class="volume" data-score="le-jouet" href="scores.html?score=le-jouet" aria-haspopup="dialog" aria-label="Le Jouet"><span class="jacket"></span></a>
-      <a class="volume" data-score="take-off" href="scores.html?score=take-off" aria-haspopup="dialog" aria-label="Take Off"><span class="jacket"></span></a>
-      <a class="volume" data-score="pirates" href="scores.html?score=pirates" aria-haspopup="dialog" aria-label="Pirates of the Caribbean"><span class="jacket"></span></a>
-      <a class="volume" data-score="amar-pelos-dois" href="scores.html?score=amar-pelos-dois" aria-haspopup="dialog" aria-label="Amar Pelos Dois"><span class="jacket"></span></a>
-      <a class="volume" data-score="lujon" href="scores.html?score=lujon" aria-haspopup="dialog" aria-label="Lujon"><span class="jacket"></span></a>
+      <!-- One still background. Reuse regions of the original walnut photograph
+           for the tabletop, the raised edge, and the two matching stands. -->
+      <svg class="room-art" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <image id="walnut" width="1536" height="1024" href="assets/shelf/desk.webp"/>
+          <linearGradient id="wall" x2="0" y2="1">
+            <stop stop-color="#1d1610"/><stop offset=".08" stop-color="#201913"/>
+            <stop offset=".36" stop-color="#4c392b"/><stop offset=".78" stop-color="#493426"/>
+            <stop offset="1" stop-color="#322319"/>
+          </linearGradient>
+          <radialGradient id="daylight" cx=".05" cy=".58" r=".72">
+            <stop stop-color="#e5bd94" stop-opacity=".27"/><stop offset="1" stop-color="#ebd6c0" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="fade-wall">
+            <stop offset=".935" stop-color="white"/><stop offset="1" stop-color="black"/>
+          </linearGradient>
+          <linearGradient id="fade-table">
+            <stop offset=".923" stop-color="white"/><stop offset="1" stop-color="black"/>
+          </linearGradient>
+          <linearGradient id="base-shade">
+            <stop stop-color="#291006" stop-opacity=".96"/><stop offset=".22" stop-color="#170b05" stop-opacity=".55"/>
+            <stop offset=".66" stop-color="#461f08" stop-opacity=".2"/><stop offset=".88" stop-color="#ffd297" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#391806" stop-opacity=".46"/>
+          </linearGradient>
+          <linearGradient id="bookend-shade">
+            <stop stop-color="#1d0b05" stop-opacity=".8"/><stop offset=".065" stop-color="#c78139" stop-opacity=".26"/>
+            <stop offset=".4" stop-color="#3b1809" stop-opacity=".3"/><stop offset=".99" stop-color="#160a04" stop-opacity=".74"/>
+            <stop offset="1" stop-color="#b37537" stop-opacity=".68"/>
+          </linearGradient>
+          <linearGradient id="brass">
+            <stop stop-color="#895321"/><stop offset=".06" stop-color="#f1c678"/>
+            <stop offset=".5" stop-color="#a66a30"/><stop offset=".85" stop-color="#f9d897"/><stop offset="1" stop-color="#80502a"/>
+          </linearGradient>
+          <linearGradient id="brass-shadow" x2="0" y2="1">
+            <stop stop-color="#7f522b"/><stop offset=".65" stop-color="#8d5828"/><stop offset="1" stop-color="#3a200b"/>
+          </linearGradient>
+          <mask id="wall-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="862" height="756">
+            <path fill="url(#fade-wall)" d="M0 0H862V750L0 718Z"/>
+          </mask>
+          <mask id="table-mask" maskUnits="userSpaceOnUse" x="0" y="673" width="1100" height="256">
+            <path fill="url(#fade-table)" d="M0 673L1100 730V918H0Z"/>
+          </mask>
+          <linearGradient id="desk-lip" x2="0" y2="1">
+            <stop offset=".72" stop-color="white"/><stop offset="1" stop-color="black"/>
+          </linearGradient>
+          <mask id="desk-blend" maskUnits="userSpaceOnUse" x="0" y="660" width="1100" height="256">
+            <path d="M0 660H1100V916H0Z" fill="url(#desk-lip)"/>
+          </mask>
+          <clipPath id="desk-top"><path d="M0 698L1100 755V918H0Z"/></clipPath>
+          <clipPath id="edge"><path d="M55 819L936 838L997 748V791L944 861Q941 869 929 866L56 829Z"/></clipPath>
+          <clipPath id="board"><path d="M56 818L171 717L994 746Q998 746 997 750L936 839Z"/></clipPath>
+          <clipPath id="upright"><path d="M77 796V150Q77 122 93 125L220 180Q230 185 230 200V724Z"/></clipPath>
+          <clipPath id="upright-edge"><path d="M55 818V167Q55 122 95 125L94 791Z"/></clipPath>
+          <path id="notch" d="M0 0l11-13h4L4 0Z" fill="#e8b674"/>
+          <g id="stand">
+            <g clip-path="url(#board)">
+              <svg x="54" y="712" width="950" height="135" viewBox="783 750 157 59" preserveAspectRatio="none"><use href="#walnut"/></svg>
+              <svg x="54" y="712" width="950" height="135" viewBox="1009 765 525 112" preserveAspectRatio="none" opacity=".49"><use href="#walnut"/></svg>
+              <path d="M51 708H1000V842H51Z" fill="url(#base-shade)"/>
+              <path d="M153 719L995 746" fill="none" stroke="#40200e" stroke-width="5"/>
+              <path d="M175 722L994 749" fill="none" stroke="#e6b074" opacity=".4"/>
+              <use href="#notch" x="745" y="825"/><use href="#notch" x="809" y="827"/><use href="#notch" x="875" y="829"/>
+            </g>
+            <use href="#walnut" clip-path="url(#edge)"/>
+            <g clip-path="url(#upright)">
+              <svg x="76" y="122" width="158" height="680" viewBox="55 167 25 601" preserveAspectRatio="none"><use href="#walnut"/></svg>
+              <path d="M64 122H240V808H64Z" fill="url(#bookend-shade)"/>
+              <path d="M92 127L220 181Q228 186 228 199V724" stroke="#d09150" opacity=".5" fill="none" stroke-width="2"/>
+              <path d="M91 792L230 723" stroke="#1e0d07" stroke-width="5"/>
+            </g>
+            <use href="#walnut" clip-path="url(#upright-edge)"/>
+            <path d="M56 819L935 839" stroke="#271207" stroke-width="1.6"/>
+          </g>
+          <g id="stopper">
+            <path d="M687 815V795Q687 790 692 787L772 729L781 730L781 746L695 819H690Z" fill="url(#brass-shadow)" stroke="#2f170a"/>
+            <path d="M687 815V795Q687 790 692 787L772 729H781L697 791L696 818H689Z" fill="url(#brass)"/>
+            <path d="M689 791L775 729M695 792V815" stroke="#ffe5b6" fill="none" stroke-width="1.4"/>
+          </g>
+        </defs>
+        <use href="#walnut"/>
+        <g mask="url(#wall-mask)">
+          <rect width="864" height="754" fill="url(#wall)"/>
+          <use href="#walnut" transform="matrix(-1.22 0 0 1 1840 0)" opacity=".38"/>
+          <rect width="864" height="754" fill="url(#daylight)"/>
+        </g>
+        <g mask="url(#table-mask)" clip-path="url(#desk-top)">
+          <g mask="url(#desk-blend)"><use href="#walnut" transform="matrix(2.13 .061 0 1 -2151 -107)"/></g>
+        </g>
+      </svg>
+      <div class="rack-window">
+        <div class="rack-track">
+          <div class="rack" id="editions" role="group" aria-label="Перша поличка" data-label="First shelf">
+            <svg class="joinery" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><use href="#stand"/></svg>
+            <div class="volumes">
+              <a class="volume" data-score="birds" href="scores.html?score=birds" aria-haspopup="dialog" aria-label="Birds of a feather"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">BIRDS OF A FEATHER</text></svg></span></span></a>
+              <a class="volume" data-score="as-it-was" href="scores.html?score=as-it-was" aria-haspopup="dialog" aria-label="As It Was"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">AS IT WAS</text></svg></span></span></a>
+              <a class="volume" data-score="le-jouet" href="scores.html?score=le-jouet" aria-haspopup="dialog" aria-label="Le Jouet"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">LE JOUET</text></svg></span></span></a>
+              <a class="volume" data-score="take-off" href="scores.html?score=take-off" aria-haspopup="dialog" aria-label="Take Off"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">TAKE OFF</text></svg></span></span></a>
+              <a class="volume" data-score="pirates" href="scores.html?score=pirates" aria-haspopup="dialog" aria-label="Pirates of the Caribbean"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">PIRATES OF THE CARIBBEAN</text></svg></span></span></a>
+              <a class="volume" data-score="amar-pelos-dois" href="scores.html?score=amar-pelos-dois" aria-haspopup="dialog" aria-label="Amar Pelos Dois"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">AMAR PELOS DOIS</text></svg></span></span></a>
+              <a class="volume" data-score="lujon" href="scores.html?score=lujon" aria-haspopup="dialog" aria-label="Lujon"><span class="jacket" aria-hidden="true"><span class="spine"><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><svg class="lettering" viewBox="0 0 50 680" preserveAspectRatio="none" aria-hidden="true"><text text-anchor="middle" transform="translate(32 300) rotate(-90)">LUJON</text></svg></span><span class="front"><span class="lake"></span><svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg><span class="signature">BayaNova</span></span></span></a>
+            </div>
+            <svg class="rest" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><use href="#stopper"/></svg>
+          </div>
+          <div class="rack" id="available" role="group" aria-label="Друга поличка, порожня" data-label="Second shelf, empty" inert>
+            <svg class="joinery" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+              <use href="#stand"/>
+              <g opacity=".93">
+                <use href="#notch" x="295" y="814"/><use href="#notch" x="359" y="816"/>
+                <use href="#notch" x="423" y="818"/><use href="#notch" x="487" y="819"/>
+                <use href="#notch" x="551" y="820"/><use href="#notch" x="615" y="822"/>
+                <use href="#notch" x="679" y="824"/>
+              </g>
+              <use href="#stopper" transform="translate(213 5)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <button class="turn" type="button" aria-controls="available" aria-label="Наступна поличка" data-label="Next shelf">
+        <svg class="line" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H26M17 2L26 10L17 18"/></svg>
+      </button>
+      <span id="shelf-status" role="status" class="spoken"></span>
     </section>
     <div class="introduction">
       <h1 id="heading" data-en="Sheet music">Ноти</h1>
-      <p><span data-en="Solo accordion arrangements in the style of">Аранжування для баяна соло в&nbsp;стилі</span> <em>BayaNova</em>.</p>
+      <p><span data-en="Solo accordion arrangements in the style of">Аранжування для баяна соло в&nbsp;стилі</span>&nbsp;<em>BayaNova</em>.</p>
       <p data-en="Expressive polyphony, inventive rhythms and unexpected textures.">Виразне багатоголосся, ритмічна винахідливість і&nbsp;нестандартні фактурні&nbsp;рішення.</p>
     </div>
-    <aside class="selection" aria-label="Вибране видання" data-label="Selected edition" inert>
+    <aside class="selection visible" aria-label="Вибране видання" data-label="Selected edition">
       <div class="details">
         <h2 id="title"></h2>
         <div class="credits"><span id="composer"></span><span data-en="Interpretation by Yurij Budnik">Інтерпретація — Юрій Буднік</span></div>
@@ -83,7 +199,7 @@
       <div class="inside">
         <img class="illustration" alt="">
         <div class="imprint">
-          <svg class="emblem" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 3.6 9 23M6.6 2.1l4.6 20.3M11.3 1.3l2.3 20.6M16 1v20.7M20.7 1.3l-2.3 20.6M25.4 2.1l-4.6 20.3M30 3.6 23 23"/></svg>
+          <svg class="emblem" viewBox="0 0 32 24" aria-hidden="true"><use href="#bellows"/></svg>
           <span>BayaNova</span>
           <h2 id="book-title"></h2>
           <p id="attribution"></p>

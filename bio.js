@@ -26,7 +26,7 @@
     labels.forEach(([node, ua, en]) => node.setAttribute('aria-label', english ? en : ua));
     $$('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(choice === btn.dataset.lang)));
     try { localStorage.setItem('selectedLang', choice); } catch { /* Storage is optional. */ }
-
+    invalidate();
 
   }
   $$('[data-lang]').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
@@ -40,30 +40,83 @@
   });
   menu.querySelectorAll('a,button').forEach(link => link.addEventListener('click', () => menu.close()));
   menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
+  const back = $('.back-top'), education = $('#education');
+  const photos = $$('.bio img').map(img => ({
+    img, lazy:img.getAttribute('loading') === 'lazy', scale:1
+  }));
+  let pending = false, dirty = true, topShown, backAt, viewport;
+
+  // The zoom is centered, so it never moves the center of the photo.
+  // Read layout in one batch and reuse the unscaled height on scroll.
+  function measure(y) {
+    viewport = innerHeight;
+    backAt = y + education.getBoundingClientRect().top - viewport*.85;
+    for (const photo of photos) {
+      const box = photo.img.getBoundingClientRect();
+      photo.center = y + box.top + box.height/2;
+      photo.height = box.height/photo.scale;
+      // Include the maximum possible zoom on either side of the viewport.
+      const radius = photo.height*.55;
+      photo.from = photo.center-radius-viewport;
+      photo.to = photo.center+radius;
+    }
+    dirty = false;
+  }
+
+  function paint() {
+    pending = false;
+    const y = scrollY;
+    if (dirty) measure(y);
+    const shown = y > backAt;
+    if (shown !== topShown) {
+      back.classList.toggle('shown',shown);
+      topShown = shown;
+    }
+    if (reduced.matches) return;
+    for (const photo of photos) {
+      if (y < photo.from || y > photo.to) continue;
+      const height = photo.height*photo.scale;
+      const top = photo.center-y-height/2;
+      if (top+height < 0 || top > viewport) continue;
+      const progress = bounded((viewport-top)/(viewport+height));
+      const {img,lazy} = photo;
+      const scale = lazy ? .956+.044*ease(progress,0,.65) : 1+.085*Math.max(0,progress-.5);
+      if (scale !== photo.scale) {
+        photo.scale = scale;
+        img.style.transform = 'scale('+scale+')';
+      }
+      if (lazy && progress < .28) img.style.opacity = .25+.75*ease(progress,0,.28);
+      else if (lazy && img.style.opacity !== '1') img.style.opacity = '1';
+    }
+  }
+  function queue() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(paint);
+    }
+  }
+  function invalidate() {
+    dirty = true;
+    queue();
+  }
   let language='ua';
   try { language=localStorage.getItem('selectedLang') || language } catch {}
   setLanguage(language);
-  const back=$('.back-top'), education=$('#education');
-  const photos=$$('.bio img').map(img=>[img,img.getAttribute('loading')==='lazy'?img:null]);
-  let pending=false;
-  function paint(){
-    pending=false;
-    back.classList.toggle('shown',education.getBoundingClientRect().top < innerHeight*.85);
-    const frames=photos.map(([img])=>img.getBoundingClientRect());
-    photos.forEach(([img,lazy],i)=>{
-      const box=frames[i];
-      if (reduced.matches){img.style.transform='';img.style.opacity='';return}
-      if(box.bottom<0 || box.top>innerHeight)return;
-      const progress=bounded((innerHeight-box.top)/(innerHeight+box.height));
-      img.style.transform='scale('+(lazy ? 0.956+.044*ease(progress,0,.65):1+.085*Math.max(0,progress-.5))+')';
-      if(lazy)img.style.opacity=0.25+.75*ease(progress,0,.28);
-    });
-  }
-  function queue(){if(!pending){pending=true;requestAnimationFrame(paint)}}
   addEventListener('scroll',queue,{passive:true});
-  addEventListener('resize',queue);
-  addEventListener('pageshow',queue);
-  reduced.addEventListener('change',queue);
-  new ResizeObserver(queue).observe($('main'));
-  paint();
+  addEventListener('resize',invalidate);
+  addEventListener('pageshow',invalidate);
+  reduced.addEventListener('change',() => {
+    if (reduced.matches) {
+      for (const photo of photos) {
+        photo.img.style.transform = '';
+        photo.img.style.opacity = '';
+        photo.scale = 1;
+      }
+    }
+    invalidate();
+  });
+  const resize = new ResizeObserver(invalidate);
+  resize.observe($('.bio'));
+  for (const {img} of photos) resize.observe(img);
+  document.fonts.ready.then(invalidate);
 })();

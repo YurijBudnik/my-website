@@ -4,10 +4,19 @@ trigger.onclick=()=>{menu.showModal(); trigger.setAttribute('aria-expanded','tru
 menu.onclick=e=>{if(e.target.closest('button,a')) menu.close()};
 menu.onclose=()=>trigger.setAttribute('aria-expanded','false');
 const hall=$('.hall'), buy=$('.buy'), touch=matchMedia('(hover:none), (max-width:760px)');
+const backTop=$('.back-top');
+let topShown,lit;
 function scrollState(){
-  hall.classList.toggle('lit',touch.matches && scrollY>0);
-  if(scrollY===0) hall.classList.remove('pressed');
-  $('.back-top').classList.toggle('shown',scrollY>110);
+  const y=scrollY, show=y>110, lights=touch.matches && y>0;
+  if (lit!==lights) {
+    lit=lights;
+    hall.classList.toggle('lit',lit);
+  }
+  if(y===0) hall.classList.remove('pressed');
+  if (topShown!==show) {
+    topShown=show;
+    backTop.classList.toggle('shown',topShown);
+  }
 }
 for(const event of ['scroll','resize','pageshow']) addEventListener(event,scrollState,{passive:true});
 buy.onclick=e=>{

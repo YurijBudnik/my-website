@@ -197,13 +197,21 @@
   });
   // Match the home page's fixed button, even on short news pages.
   const backTop=$('.back-top');
+  let backAt, topShown;
   function updateBackTop() {
-    backTop.classList.toggle('shown',window.scrollY>=Math.min(120,window.innerHeight*.15));
+    const shown = window.scrollY >= backAt;
+    if (shown === topShown) return;
+    topShown = shown;
+    backTop.classList.toggle('shown',shown);
+  }
+  function sizeBackTop() {
+    backAt = Math.min(120,window.innerHeight*.15);
+    updateBackTop();
   }
   window.addEventListener('scroll',updateBackTop,{passive:true});
-  window.addEventListener('resize',updateBackTop);
-  window.addEventListener('pageshow',updateBackTop);
-  updateBackTop();
+  window.addEventListener('resize',sizeBackTop);
+  window.addEventListener('pageshow',sizeBackTop);
+  sizeBackTop();
   function article(open,scroll=true) {
     if (open===expanded) return;
     if (open) renderArticle();

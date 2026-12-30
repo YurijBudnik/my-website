@@ -50,7 +50,14 @@
   let saved='ua';
   try {saved=localStorage.getItem('selectedLang')} catch {}
   setLanguage(saved);
-  function topButton(){ $('.back-top').classList.toggle('shown',scrollY>110) }
+  const backTop = $('.back-top');
+  let topShown;
+  function topButton() {
+    const shown = scrollY > 110;
+    if (shown === topShown) return;
+    topShown = shown;
+    backTop.classList.toggle('shown',shown);
+  }
   addEventListener('scroll',topButton,{passive:true});
   topButton();
   addEventListener('pagehide',()=>{menu.close()});

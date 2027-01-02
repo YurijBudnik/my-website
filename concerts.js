@@ -4,6 +4,9 @@ trigger.onclick=()=>{menu.showModal(); trigger.setAttribute('aria-expanded','tru
 menu.onclick=e=>{if(e.target.closest('button,a')) menu.close()};
 menu.onclose=()=>trigger.setAttribute('aria-expanded','false');
 const hall=$('.hall'), buy=$('.buy'), touch=matchMedia('(hover:none), (max-width:760px)');
+// Decode the hidden layer before the first pointer interaction.
+const lightsImage=hall.querySelector('.lights');
+if (lightsImage.decode) lightsImage.decode().catch(()=>{});
 const backTop=$('.back-top');
 let topShown,lit;
 function scrollState(){
